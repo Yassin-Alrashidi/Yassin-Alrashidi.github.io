@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULTRON · نزّل النسخة الأولى</title>
+<meta name="description" content="ULTRON: مساعد على لابتوبك، ليه وشّ وصوت. بتكلمه فيسمعك، وبيرد عليك بصوت، وبيشغّل برامج بأمر منك.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EFEBE3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root {
+    --paper: #efebe3;
+    --ink: #16130f;
+    --ink-soft: #2c2620;
+    --muted: #6d665c;
+    --rule: rgba(22, 19, 15, 0.16);
+    --accent: #b8401c;
+    --sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --pad: clamp(20px, 5vw, 40px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vh, 56px) var(--pad) clamp(40px, 8vh, 72px);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 34ch;
+  }
+  .req {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    margin: 0 0 26px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .req strong { font-weight: 600; }
+  .dl {
+    display: block;
+    width: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    text-align: center;
+    padding: 20px 22px;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border-radius: 0;
+    transition: background 0.2s ease;
+  }
+  .dl:hover, .dl:focus-visible { background: var(--accent); }
+  .dl:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .dl small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    opacity: 0.72;
+    margin-top: 7px;
+  }
+  .under {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+  section { margin-top: clamp(34px, 6vh, 52px); }
+  h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  ol.steps {
+    list-style: none;
+    counter-reset: s;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  ol.steps li {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 4px 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  ol.steps li::before {
+    content: counter(s, arabic-indic) ".";
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  ol.steps li > span { display: block; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(22, 19, 15, 0.06);
+    padding: 1px 5px;
+    display: inline-block;
+    unicode-bidi: plaintext;
+    margin: 0 1px;
+  }
+  ul.notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.notes li {
+    position: relative;
+    padding: 0 18px 14px 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  ul.notes li::before {
+    content: "";
+    position: absolute;
+    top: 0.72em;
+    right: 0;
+    width: 6px;
+    height: 1px;
+    background: var(--accent);
+  }
+  ul.notes strong { font-weight: 600; color: var(--ink); }
+  footer {
+    margin-top: clamp(36px, 7vh, 60px);
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>ULTRON</h1>
+  <p class="lede">مساعد على لابتوبك، ليه وشّ وصوت. بتكلمه فيسمعك، وبيرد عليك بصوت، وبيشغّل برامج بأمر منك.</p>
+
+  <p class="req">محتاج <strong>ويندوز</strong> و<strong>Python</strong> و<strong>مايك</strong>.</p>
+
+  <a class="dl" href="ultron-v1.zip" download>نزّل ULTRON<small>ultron-v1.zip · 262 كيلوبايت</small></a>
+  <p class="under">شغال محلي: السمع والكلام والصوت كله على جهازك. مفيش حاجة بتطلع على النت غير أول مرة وقت تحميل الموديلات.</p>
+
+  <section>
+    <h2>خطوات التشغيل</h2>
+    <ol class="steps">
+      <li><span>فك ضغط الملف في أي مكان، ويفضل <code>E:\ULTRON</code></span></li>
+      <li><span>دبل كليك على <code>START.bat</code> أول مرة بس. بيعمل بيئة بايثون وينزّل حوالي <strong>285 ميجا</strong> مرة واحدة (صوت 63 وموديلات سمع 220). خد وقتك.</span></li>
+      <li><span>بعد كده <code>RUN.bat</code> بيفتح في ثواني.</span></li>
+      <li><span>سيب الشاشة السودة مفتوحة. دي السيرفر، ولو قفلتها ULTRON بيقفل.</span></li>
+      <li><span>لو Python مش متسطّب، <code>START.bat</code> هيقولك تنزّله من <code>python.org</code>، وبعدها دوس عليه تاني.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>إزاي تكلمه</h2>
+    <ul class="notes">
+      <li>قول <strong>«التروْن»</strong> وبعده أمرك في نفس النفس: <code>التروْن افتح النوتباد</code></li>
+      <li>أو صقّف مرتين ورا بعض، وبعدها اتكلم عادي.</li>
+      <li>أو اكتب في الشات اللي على اليمين. شغال حتى لو المايك باظ.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>بيعمل إيه دلوقتي</h2>
+    <ul class="notes">
+      <li>بيصحى على كلمة التنبيه أو على صقّفتين.</li>
+      <li>عربي داخل وخارج: بيفهمك عربي وبيرد بصوت عربي.</li>
+      <li>بيفتح حوالي <strong>20 برنامج</strong> بالاسم، زي النوتباد وكروم وورد واكسل وسبوتيفاي وستيم وفوتوشوب.</li>
+      <li>بيفتح لينكات، ويقولك الساعة.</li>
+      <li>بيقف على زرار <code>STOP</code> أو <code>Esc</code> أو كلمة «قف».</li>
+      <li><strong>وهو بيتكلم مش بيسمعك</strong> عشان ما يسمعش نفسه، فاستخدم STOP أو Esc.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>لسه مش بيعمل (المرحلة الأولى)</h2>
+    <ul class="notes">
+      <li>مبيقراش الشاشة، ومبيدورش في ملفاتك، ومبينفّذش أوامر لسه.</li>
+      <li>مفيش ذاكرة، ومفيش تليجرام ولا موبايل.</li>
+      <li>مبيحركش الماوس ولا الكيبورد جوه البرامج.</li>
+      <li>عشان يرد على أي كلام محتاج LM Studio أو Ollama شغال. من غيرهم أوامر البرامج والساعة شغالة عادي.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>حاجات مهمة</h2>
+    <ul class="notes">
+      <li><strong>مفيش حذف:</strong> مفيش أمر حذف بيتنفّذ خالص.</li>
+      <li>مفيش إرسال رسالة ولا دفع من غير ما يسألك.</li>
+      <li>مفيش تيليمتري ولا حساب، ومفيش نت بعد التحميل الأول.</li>
+      <li><strong>تحذير SmartScreen</strong> على <code>START.bat</code>: لأنه جاي في ملف مضغوط من النت. دوس <code>More info</code> وبعدها <code>Run anyway</code>.</li>
+      <li>لو حاجة باظت: دبل كليك على <code>DIAG.bat</code> وابعت الشاشة السودة.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>النسخة الأولى · ديسمبر 2026</span>
+    <span><a href="/all/">الفهرس</a></span>
+  </footer>
+
+</main>
+</body>
+</html>
