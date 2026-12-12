@@ -288,6 +288,8 @@ html[lang="ar"] .hero__lede { line-height: 1.85; }
 }
 html[lang="ar"] .fact dt { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
 .fact dd { font-size: 14px; font-weight: 600; }
+.fact dd.is-list { display: flex; flex-direction: column; gap: 1px; line-height: 1.45; }
+.fact dd .nm { display: block; unicode-bidi: isolate; }
 
 .hero__scroll {
   display: flex;
@@ -348,6 +350,7 @@ html[lang="ar"] .fact dt { font-family: var(--sans); font-size: 12px; letter-spa
   transition: transform 0.4s var(--ease);
 }
 html[lang="ar"] .work__name { letter-spacing: 0; line-height: 1.25; font-weight: 700; }
+.work__name[lang="ar"] { letter-spacing: 0; line-height: 1.32; padding-bottom: 0.1em; }
 .work__item:hover .work__name { transform: translateX(6px); }
 html[dir="rtl"] .work__item:hover .work__name { transform: translateX(-6px); }
 
@@ -374,6 +377,7 @@ html[lang="ar"] .work__summary { line-height: 1.85; }
   line-height: 1.7;
   letter-spacing: 0.06em;
   color: var(--muted);
+  text-wrap: pretty;
 }
 html[lang="ar"] .work__stack { font-family: var(--mono); letter-spacing: 0; }
 

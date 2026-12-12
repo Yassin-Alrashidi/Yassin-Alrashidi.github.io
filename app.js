@@ -85,7 +85,17 @@
     (content.hero.facts || []).forEach(function (f) {
       var row = el("div", "fact");
       row.appendChild(el("dt", null, t(f.label)));
-      row.appendChild(el("dd", null, t(f.value)));
+      var dd = el("dd", null, null);
+      var value = t(f.value);
+      if (value.indexOf("\u00b7") > -1) {
+        dd.className = "is-list";
+        value.split("\u00b7").map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (part) {
+          dd.appendChild(el("span", "nm", part));
+        });
+      } else {
+        dd.textContent = value;
+      }
+      row.appendChild(dd);
       facts.appendChild(row);
     });
   }
@@ -99,12 +109,15 @@
       art.appendChild(el("span", "work__num", item.number || String(i + 1).padStart(2, "0")));
 
       var main = el("div", "work__main");
-      main.appendChild(el("h3", "work__name", t(item.name)));
+      var nameEl = el("h3", "work__name", t(item.name));
+      if (/[\u0600-\u06FF]/.test(nameEl.textContent)) nameEl.lang = "ar";
+      main.appendChild(nameEl);
       main.appendChild(el("p", "work__summary", t(item.summary)));
       art.appendChild(main);
 
       var meta = el("div", "work__meta");
-      if (item.stack) meta.appendChild(el("span", "work__stack", item.stack + (item.year ? " · " + item.year : "")));
+      var metaLine = [item.stack, item.year].filter(function (x) { return !!x; }).join(" \u00b7 ");
+      if (metaLine) meta.appendChild(el("span", "work__stack", metaLine));
       if (item.status) meta.appendChild(el("span", "tag", t(item.status)));
       if (item.link) {
         var a = el("a", "work__link", t(item.linkLabel) + " \u2197");
@@ -112,7 +125,7 @@
         a.target = "_blank";
         a.rel = "noopener";
         meta.appendChild(a);
-      } else if (content.work.linkPending) {
+      } else if (t(content.work.linkPending)) {
         meta.appendChild(el("span", "tag tag--todo", t(content.work.linkPending)));
       }
       art.appendChild(meta);
@@ -130,6 +143,7 @@
 
   function renderNow() {
     var spec = document.getElementById("spec");
+    if (!spec) return;
     spec.textContent = "";
     (content.now.items || []).forEach(function (row) {
       var r = el("div", "spec__row");
