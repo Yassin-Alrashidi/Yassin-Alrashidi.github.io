@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM · نزّل اللعبة</title>
+<meta name="description" content="PRISM: الكمبيوتر بيشغّل اللعبة والموبايل بيتحكم فيها على نفس الواي فاي. نزّل الملف، فك الضغط، دوس run.bat.">
+<meta name="theme-color" content="#EFEBE3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root {
+    --paper: #efebe3;
+    --ink: #16130f;
+    --ink-soft: #2c2620;
+    --muted: #6d665c;
+    --rule: rgba(22, 19, 15, 0.16);
+    --accent: #b8401c;
+    --sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --pad: clamp(20px, 5vw, 40px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vh, 56px) var(--pad) clamp(40px, 8vh, 72px);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 34ch;
+  }
+  .req {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    margin: 0 0 26px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .req strong { font-weight: 600; }
+  .dl {
+    display: block;
+    width: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    text-align: center;
+    padding: 20px 22px;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border-radius: 0;
+    transition: background 0.2s ease;
+  }
+  .dl:hover, .dl:focus-visible { background: var(--accent); }
+  .dl:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .dl small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    opacity: 0.72;
+    margin-top: 7px;
+  }
+  .under {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+  section { margin-top: clamp(34px, 6vh, 52px); }
+  h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  ol.steps {
+    list-style: none;
+    counter-reset: s;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  ol.steps li {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 4px 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  ol.steps li::before {
+    content: counter(s, arabic-indic) ".";
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  ol.steps li > span { display: block; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(22, 19, 15, 0.06);
+    padding: 1px 5px;
+    display: inline-block;
+    unicode-bidi: plaintext;
+    margin: 0 1px;
+  }
+  ul.notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.notes li {
+    position: relative;
+    padding: 0 18px 14px 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  ul.notes li::before {
+    content: "";
+    position: absolute;
+    top: 0.72em;
+    right: 0;
+    width: 6px;
+    height: 1px;
+    background: var(--accent);
+  }
+  ul.notes strong { font-weight: 600; color: var(--ink); }
+  footer {
+    margin-top: clamp(36px, 7vh, 60px);
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>PRISM</h1>
+  <p class="lede">الكمبيوتر بيشغّل اللعبة، والموبايل بيتحكم فيها. الاتنين على نفس الواي فاي.</p>
+
+  <p class="req">محتاج <strong>ويندوز</strong> و<strong>Python متسطّب</strong> على الكمبيوتر. لو Python مش متسطّب، الخطوة ١ بتغطي ده.</p>
+
+  <a class="dl" href="motioncade.zip" download>نزّل اللعبة<small>motioncade.zip · 203 كيلوبايت</small></a>
+  <p class="under">جواه ملفات نص بس. مفيش أي برنامج متسطّب جواه.</p>
+
+  <section>
+    <h2>خطوات التشغيل</h2>
+    <ol class="steps">
+      <li><span>نزّل Python من <code>python.org</code> وعلّم على <code>Add Python to PATH</code> وقت التنصيب. لو عندك Python متسطّب، عدّي الخطوة دي.</span></li>
+      <li><span>فك ضغط الملف في أي مكان، ودوس دبل كليك على <code>run.bat</code></span></li>
+      <li><span>ويندوز هيسأل مرة واحدة عن الفايروول، دوس <code>Yes</code> ومش هيسأل تاني</span></li>
+      <li><span>اللعبة هتفتح على الكمبيوتر لوحدها.</span></li>
+      <li><span>على الموبايل، على نفس الواي فاي: امسح الـ QR اللي على الشاشة، أو اكتب العنوان اللي ظاهر.</span></li>
+      <li><span>الموبايل هيطلع تحذير شهادة مرة واحدة، والشهادة دي معمولة على جهازك، فده طبيعي. دوس <code>Advanced</code> ثم <code>Proceed</code></span></li>
+      <li><span>دوس <code>Start</code> وثبّت الموبايل ثانية، وخلاص</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>حاجات لازم تعرفها</h2>
+    <ul class="notes">
+      <li><strong>تحذير SmartScreen على run.bat:</strong> لأنه جاي في ملف مضغوط من النت. دوس <code>More info</code> وبعدها <code>Run anyway</code></li>
+      <li><strong>لو الأنتي فايرس نبّه على ملف key.pem</strong> ده مفتاح الشهادة المحلية اللي بتتعمل على جهازك، ومفيش أي حاجة بتطلع من جهازك.</li>
+      <li><strong>الموبايل والكمبيوتر لازم يكونوا على نفس شبكة الواي فاي.</strong></li>
+      <li><strong>على الآيفون</strong> التحذير بيقول <code>Show Details</code> وبعدها <code>visit this website</code></li>
+      <li><strong>لو الكمبيوتر لسه واقف على شاشة الكود</strong> بعد ما الموبايل اتوصل، دوس على الكمبيوتر <code>ادخل اللعبة</code></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>ياسين مصطفى</span>
+    <a href="/">الموقع</a>
+  </footer>
+
+</main>
+</body>
+</html>
