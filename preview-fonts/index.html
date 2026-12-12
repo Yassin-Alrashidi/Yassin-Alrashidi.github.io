@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ياسين مصطفى — Yassin Mostafa</title>
+<meta name="description" content="Yassin Mostafa — head of AI at Shadows, Giza, Egypt. Web experiences, AI interfaces, and ARCANUM, a game you control with your hands.">
+<meta name="theme-color" content="#EFEBE3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yassin Mostafa">
+<meta property="og:description" content="Head of AI at Shadows. Web experiences, AI interfaces, and a game you control with your hands.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="IBMPlexSansArabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="IBMPlexSansArabic-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  setTimeout(function(){ if (document.body) document.body.classList.add('ready'); }, 2500);
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('ym-lang'); } catch (e) {}
+    var lang = q === 'en' || q === 'ar' ? q : (saved === 'en' || saved === 'ar' ? saved : 'ar');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-lang', lang);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">تخطى للنص</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="#top" aria-label="Yassin Mostafa">
+      <span class="brand__mark" aria-hidden="true">YM</span>
+      <span class="brand__name" data-t="site.name">ياسين مصطفى</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="bar__end">
+      <a class="bar__cta" href="#contact" data-t="contact.cta">كلمني</a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="lang__on">EN</span><span class="lang__off">ع</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero__in">
+      <div class="hero__top">
+        <p class="mono" data-t="hero.eyebrow">بورتفوليو — 2026</p>
+        <p class="mono hero__loc" data-t="hero.location">الجيزة، مصر · GMT+2</p>
+      </div>
+      <h1 class="hero__name" id="heroName"></h1>
+      <div class="hero__lower">
+        <p class="hero__lede" data-t="hero.lede"></p>
+        <dl class="facts" id="facts"></dl>
+      </div>
+      <p class="hero__scroll mono"><span data-t="hero.scroll">انزل</span><span aria-hidden="true">↓</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="workLabel">
+    <div class="section__head">
+      <h2 class="label" id="workLabel"><span class="label__n">01</span><span data-t="work.label">شغل مختار</span></h2>
+      <p class="mono muted" data-t="work.count">تلات مشاريع</p>
+    </div>
+    <div class="work" id="workList"></div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="aboutLabel">
+    <div class="section__head">
+      <h2 class="label" id="aboutLabel"><span class="label__n">02</span><span data-t="about.label">عني</span></h2>
+    </div>
+    <div class="about">
+      <p class="about__statement reveal" data-t="about.statement"></p>
+      <div class="about__body" id="aboutBody"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactLabel">
+    <div class="contact__in">
+      <h2 class="label label--inv" id="contactLabel"><span class="label__n">03</span><span data-t="contact.label">كلمني</span></h2>
+      <p class="contact__title reveal" data-t="contact.title">خلينا نبني حاجة</p>
+      <p class="contact__body" data-t="contact.body"></p>
+      <a class="contact__mail" id="mail" href="mailto:yvssin.shdw@gmail.com" dir="ltr">yvssin.shdw@gmail.com</a>
+      <ul class="contact__links" id="contactLinks"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <p class="mono" data-t="footer.rights">© 2026 ياسين مصطفى</p>
+    <p class="mono muted" data-t="footer.note"></p>
+    <button class="lang lang--foot" id="lang2" type="button" aria-label="Switch language"><span class="lang__on">EN</span><span class="lang__off">ع</span></button>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">
+    <p><strong>Yassin Mostafa</strong> — head of AI at Shadows, Giza, Egypt.</p>
+    <p>This site needs JavaScript to switch between Arabic and English. Email: <a href="mailto:yvssin.shdw@gmail.com">yvssin.shdw@gmail.com</a></p>
+  </div>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>

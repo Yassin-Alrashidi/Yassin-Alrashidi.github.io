@@ -1,0 +1,329 @@
+{
+  "site": {
+    "name": {
+      "en": "Yassin Mostafa",
+      "ar": "ياسين مصطفى"
+    },
+    "monogram": "YM",
+    "year": "2026"
+  },
+  "skip": {
+    "en": "Skip to content",
+    "ar": "تخطى للنص"
+  },
+  "nav": [
+    {
+      "id": "work",
+      "label": {
+        "en": "Work",
+        "ar": "الشغل"
+      }
+    },
+    {
+      "id": "about",
+      "label": {
+        "en": "About",
+        "ar": "عني"
+      }
+    }
+  ],
+  "hero": {
+    "eyebrow": {
+      "en": "Portfolio 2026",
+      "ar": "بورتفوليو 2026"
+    },
+    "location": {
+      "en": "Giza, Egypt · GMT+2",
+      "ar": "الجيزة، مصر · GMT+2"
+    },
+    "nameLines": [
+      {
+        "en": "Yassin",
+        "ar": "ياسين"
+      },
+      {
+        "en": "Mostafa",
+        "ar": "مصطفى"
+      }
+    ],
+    "lede": {
+      "en": "I build AI-driven interfaces and web experiences, and I'm learning the engineering behind them properly. I run the AI department at Shadows, a creative marketing agency still being built, and I'm shipping a hand-tracked 3D game, a precision game on Android, and the internal app the agency runs on.",
+      "ar": "ببني واجهات مدعومة بالـAI وتجارب ويب، وبتعلم الهندسة اللي وراها بجد. مسؤول قسم الذكاء الاصطناعي في شادوز، وكالة تسويق إبداعي لسه بتتبني، وبطوّر لعبة 3D بتتعامل مع إيدك بالكاميرا، ولعبة دقة على أندرويد، والأبلكيشن الداخلي اللي الوكالة شغالة عليه."
+    },
+    "facts": [
+      {
+        "label": {
+          "en": "Role",
+          "ar": "الدور"
+        },
+        "value": {
+          "en": "Head of AI at Shadows",
+          "ar": "مسؤول قسم الذكاء الاصطناعي في شادوز"
+        }
+      },
+      {
+        "label": {
+          "en": "Building",
+          "ar": "ببني"
+        },
+        "value": {
+          "en": "ARCANUM · ASCENT · Shadows CRM · شارح · الراوي · Motioncade · Office Brain",
+          "ar": "ARCANUM · ASCENT · شادوز CRM · شارح · الراوي · Motioncade · عقل المكتب"
+        }
+      }
+    ],
+    "scroll": {
+      "en": "Scroll",
+      "ar": "انزل"
+    }
+  },
+  "work": {
+    "label": {
+      "en": "Selected work",
+      "ar": "شغل مختار"
+    },
+    "count": {
+      "en": "Eight projects",
+      "ar": "تمانية مشاريع"
+    },
+    "items": [
+      {
+        "number": "01",
+        "name": {
+          "en": "ARCANUM",
+          "ar": "ARCANUM"
+        },
+        "summary": {
+          "en": "A 3D wizard game in the browser. The camera runs hand tracking on you and you cast by gesture: a flick for Cleave, a fist thrown from beside your head for Zeus's Spear, an open palm for Zenith. Keyboard fallback when the camera is blocked, and nothing to install.",
+          "ar": "لعبة ساحر 3D في المتصفح. الكاميرا بتعمل hand tracking لإيدك وبتضرب التعاويذ بالحركة: مسحة سريعة لـCleave، قبضة متترمية من جنب دماغك لـZeus's Spear، كف مفتوح لـZenith. لو الكاميرا اتقفلت بتلعب بالكيبورد، ومفيش أي حاجة تتحمّل."
+        },
+        "stack": "Three.js · MediaPipe Hands · Electron",
+        "year": "2026",
+        "status": {
+          "en": "In development",
+          "ar": "تحت التطوير"
+        },
+        "link": "https://yassin-alrashidi.github.io/arcanum/",
+        "linkLabel": {
+          "en": "Play",
+          "ar": "العب"
+        }
+      },
+      {
+        "number": "02",
+        "name": {
+          "en": "ASCENT",
+          "ar": "ASCENT"
+        },
+        "summary": {
+          "en": "A precision game: drag the dot, pass forty gates, touch nothing. One HTML file with no dependencies, installable as a PWA, and shipped as a signed Android app that runs fully offline.",
+          "ar": "لعبة دقة: اسحب النقطة، عدّي أربعين بوابة، ومتلمسش حاجة. ملف HTML واحد من غير أي dependencies، بيتسطّب كـPWA، ونزلت كأبلكيشن أندرويد موقّع بيشتغل offline بالكامل."
+        },
+        "stack": "HTML5 Canvas · PWA · Android APK",
+        "year": "2026",
+        "status": {
+          "en": "Shipped, v1.0",
+          "ar": "منشورة v1.0"
+        },
+        "link": "https://yassin-alrashidi.github.io/ascent/",
+        "linkLabel": {
+          "en": "Play",
+          "ar": "العب"
+        }
+      },
+      {
+        "number": "03",
+        "name": {
+          "en": "Shadows CRM",
+          "ar": "شادوز CRM"
+        },
+        "summary": {
+          "en": "The internal app the agency runs on: role-based accounts, attendance, tasks, team chat and a private activity log. Installed as an Android build and as a home-screen web app on iPhones, and the team uses it every day.",
+          "ar": "الأبلكيشن الداخلي اللي الوكالة شغالة عليه: حسابات بصلاحيات، حضور، تاسكات، شات للفريق، وسجل نشاط خاص. متسطّب كـAndroid build وكـweb app على شاشة الآيفون، والفريق بيستخدمه كل يوم."
+        },
+        "stack": "Supabase · Postgres · PWA · Android",
+        "year": "2026",
+        "status": {
+          "en": "In daily use",
+          "ar": "مستخدم يومياً"
+        },
+        "link": "https://yassin-alrashidi.github.io/shadows-crm/",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      },
+      {
+        "number": "04",
+        "name": {
+          "en": "شارح",
+          "ar": "شارح"
+        },
+        "summary": {
+          "en": "A code explainer in Arabic. Point it at a project folder and it writes one report: what every file does, which parts matter, who calls whom, and what will break before you run it. No installs, no internet, no API key.",
+          "ar": "أداة بتشرح الكود بالعربي. بتديها فولدر المشروع فبتطلع تقرير واحد: كل ملف بيعمل إيه، أهم الأجزاء، مين بينادي مين، والغلط اللي هيوقف التشغيل قبل ما تشغّل. من غير تنزيل ولا إنترنت ولا API key."
+        },
+        "stack": "Python 3 · static analysis · HTML report",
+        "year": "2026",
+        "status": {
+          "en": "Working tool",
+          "ar": "شغالة"
+        },
+        "link": "https://github.com/Yassin-Alrashidi/shareh",
+        "linkLabel": {
+          "en": "Repo",
+          "ar": "الريبو"
+        }
+      },
+      {
+        "number": "05",
+        "name": {
+          "en": "الراوي",
+          "ar": "الراوي"
+        },
+        "summary": {
+          "en": "A tool that refuses to write for you. One question at a time, each built on your last answer; when you're done it writes the story in your own words, your phrases kept in quotes. Runs on a local model.",
+          "ar": "أداة بترفض تكتب بدالك. سؤال واحد في المرة، كل سؤال مبني على اللي قلته، ولما تخلص بتكتب الحكاية بكلامك إنت وعباراتك زي ما قلتها. بتشتغل على local model."
+        },
+        "stack": "Python 3 · local LLM · LM Studio",
+        "year": "2026",
+        "status": {
+          "en": "Prototype",
+          "ar": "بروتوتايب"
+        },
+        "link": "https://github.com/Yassin-Alrashidi/alrawi",
+        "linkLabel": {
+          "en": "Repo",
+          "ar": "الريبو"
+        }
+      },
+      {
+        "number": "06",
+        "name": {
+          "en": "Motioncade",
+          "ar": "Motioncade"
+        },
+        "summary": {
+          "en": "The phone becomes the controller: it pairs with the desktop over the local network and drives the game from there, with no extra hardware.",
+          "ar": "الموبايل بيبقى هو الكونترولر: بيتوصل بالكمبيوتر على الشبكة المحلية وبيتحكم في اللعبة من عليه، من غير أي هاردوير زيادة."
+        },
+        "stack": "",
+        "year": "2026",
+        "status": {
+          "en": "Prototype",
+          "ar": "بروتوتايب"
+        },
+        "link": "",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      },
+      {
+        "number": "07",
+        "name": {
+          "en": "ARCANUM: Shibuya",
+          "ar": "شيبويا في ARCANUM"
+        },
+        "summary": {
+          "en": "The ARCANUM map rebuilt from scanned Shibuya models: a real street, real facades, a ground floor built to match, stitched into one continuous world instead of blockout geometry.",
+          "ar": "ماب ARCANUM مبني من موديلات شيبويا الممسوحة: شارع حقيقي، واجهات حقيقية، ودور أرضي مبني على نفس المقاس، متوصلين في عالم واحد متصل بدل geometry مبدئية."
+        },
+        "stack": "Blender · glTF · Three.js",
+        "year": "2026",
+        "status": {
+          "en": "In progress",
+          "ar": "شغال عليها"
+        },
+        "link": "",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      },
+      {
+        "number": "08",
+        "name": {
+          "en": "Office Brain",
+          "ar": "عقل المكتب"
+        },
+        "summary": {
+          "en": "A local AI company on your machine: you write a task, a project manager splits it into subtasks, each employee runs its piece on a model you pick, and the output lands in a file while a live board shows who is on what.",
+          "ar": "شركة موظفين AI على جهازك: بتكتب تاسك، مدير المشروع بيقسّمها مهام صغيرة، كل موظف بينفّذ جزئه على الموديل اللي تختاره، والمخرج بيتحفظ في ملف، وبورد لايف بيوريك مين شغال على إيه."
+        },
+        "stack": "Python 3 · SQLite · local models · three.js",
+        "year": "2026",
+        "status": {
+          "en": "Prototype",
+          "ar": "بروتوتايب"
+        },
+        "link": "https://github.com/Yassin-Alrashidi/office-brain-v2",
+        "linkLabel": {
+          "en": "Repo",
+          "ar": "الريبو"
+        }
+      }
+    ],
+    "linkPending": {
+      "en": "",
+      "ar": ""
+    }
+  },
+  "about": {
+    "label": {
+      "en": "About",
+      "ar": "عني"
+    },
+    "statement": {
+      "en": "I'd rather understand what I build than only direct it.",
+      "ar": "بحب أفهم اللي ببنيه، مش بس أوجّهه."
+    },
+    "body": [
+      {
+        "en": "I'm Yassin, 17, based in Giza. I run the AI department at Shadows, a creative marketing agency still being built.",
+        "ar": "أنا ياسين، 17 سنة، من الجيزة. مسؤول قسم الذكاء الاصطناعي في شادوز، وكالة تسويق إبداعي لسه بتتبني."
+      },
+      {
+        "en": "My background isn't technical on paper. I'm in my first year of Mass Communication at Suez University, in the Public Relations and Advertising department. Everything I build, I learned by building it, with AI as the thing I argue with.",
+        "ar": "خلفيتي مش تقنية على الورق. أنا في أول سنة إعلام في جامعة السويس، قسم علاقات عامة وإعلان. كل حاجة ببنيها اتعلمتها وأنا ببنيها، والـAI هو اللي بيجادلني في النص."
+      },
+      {
+        "en": "What I care about in the work: performance on a low-end phone, Arabic typography that reads like Arabic and not a translation, and interfaces that don't have to explain themselves twice.",
+        "ar": "اللي يهمني في الشغل: performance على موبايل ضعيف، typography عربي مقروء زي ما العربي المفروض يتقرأ مش ترجمة، وواجهات مش محتاجة تشرح نفسها مرتين."
+      }
+    ]
+  },
+  "contact": {
+    "label": {
+      "en": "Contact",
+      "ar": "كلمني"
+    },
+    "cta": {
+      "en": "Contact",
+      "ar": "كلمني"
+    },
+    "title": {
+      "en": "Let's build something",
+      "ar": "خلينا نبني حاجة"
+    },
+    "body": {
+      "en": "Email is the fastest way to reach me. Tell me what you're building and I'll write back.",
+      "ar": "الإيميل أسرع طريقة توصلني. قولي بتشتغل على إيه وأنا هرد عليك."
+    },
+    "email": "yvssin.shdw@gmail.com",
+    "github": "Yassin-Alrashidi",
+    "githubUrl": "https://github.com/Yassin-Alrashidi",
+    "whatsapp": "",
+    "whatsappDisplay": ""
+  },
+  "footer": {
+    "note": {
+      "en": "Type: IBM Plex. No images, no video. It loads on anything.",
+      "ar": "خطوط الموقع IBM Plex. مفيش صور ولا فيديو، بيفتح على أي جهاز."
+    },
+    "rights": {
+      "en": "© 2026 Yassin Mostafa",
+      "ar": "© 2026 ياسين مصطفى"
+    }
+  }
+}
