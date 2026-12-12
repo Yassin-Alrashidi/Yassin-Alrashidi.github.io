@@ -32,7 +32,9 @@ ul{list-style:none}
 
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
 
-.mono{font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:0;color:var(--muted)}
+/* Arabic never sits in the mono face: IBM Plex Mono has no Arabic, so it falls back to a second typeface.
+   Small text uses the sans face at a small size, the same rule the personal site uses. */
+.mono{font-family:var(--sans);font-size:12px;font-weight:500;line-height:1.5;letter-spacing:0;color:var(--muted)}
 
 /* header */
 .top{padding:26px 0 18px;border-bottom:1px solid var(--rule-strong)}
@@ -45,7 +47,7 @@ h1{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
 .grp__h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   padding-bottom:7px;border-bottom:1px solid var(--rule-strong)}
 .grp__h h2{font-size:15px;font-weight:600;letter-spacing:.01em}
-.grp__h .mono{font-size:10.5px}
+.grp__h .mono{font-size:12px}
 
 /* rows */
 .row{padding:14px 0;border-bottom:1px solid var(--rule)}
@@ -53,9 +55,9 @@ h1{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
 .name{font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap}
 .desc{margin-top:3px;font-size:14px;color:var(--ink-soft);line-height:1.5}
 .note{margin-top:4px;font-size:12.5px;color:var(--muted)}
-.code{margin-top:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.code{margin-top:4px;font-size:12px;color:var(--muted)}
 
-.chip{font-family:var(--mono);font-size:10.5px;line-height:1;padding:4px 7px;border:1px solid var(--rule-strong);
+.chip{font-family:var(--sans);font-size:11.5px;font-weight:500;line-height:1;padding:5px 7px;border:1px solid var(--rule-strong);
   border-radius:2px;color:var(--muted);white-space:nowrap}
 .chip--live{color:var(--accent);border-color:var(--accent)}
 .chip--off{color:var(--muted);border-style:dashed}
@@ -66,11 +68,11 @@ h1{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
   padding:0 15px;border-radius:2px;font-size:14.5px;font-weight:600;border:1px solid transparent}
 .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn:active{background:var(--ink-soft)}
-.alt{min-height:38px;padding:0 11px;font-family:var(--mono);font-size:11px;font-weight:400;
+.alt{min-height:40px;padding:0 12px;font-size:12.5px;font-weight:500;
   color:var(--muted);border-color:var(--rule-strong);background:transparent}
 .alt:active{color:var(--ink);border-color:var(--rule-strong)}
-.off{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border:1px dashed var(--rule-strong);
-  border-radius:2px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.off{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px dashed var(--rule-strong);
+  border-radius:2px;font-size:12.5px;color:var(--muted)}
 
 /* desktop: two columns inside a row, actions at the end */
 @media (min-width:700px){
