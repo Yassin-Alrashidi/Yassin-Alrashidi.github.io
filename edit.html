@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل كلام الموقع | ياسين مصطفى</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --paper:#efebe3; --paper-2:#e7e2d8; --ink:#16130f; --muted:#6d665c;
+    --rule:rgba(22,19,15,.16); --rule-strong:rgba(22,19,15,.34); --accent:#b8401c;
+    --sans:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:15px}
+  header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .bar{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  h1{font-size:16px;margin:0;font-weight:600}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  main{max-width:900px;margin:0 auto;padding:24px 20px 120px}
+  .intro{border:1px solid var(--rule-strong);padding:16px 18px;margin-bottom:28px;font-size:14px;line-height:1.8}
+  .intro strong{font-weight:600}
+  fieldset{border:0;border-top:1px solid var(--rule-strong);margin:26px 0 0;padding:16px 0 0}
+  legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 8px 0 0}
+  fieldset fieldset{border-top:1px dashed var(--rule);margin-top:16px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .field{display:block;margin-top:12px}
+  .field label{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:0;color:var(--muted);margin-bottom:5px}
+  .field label .pfx{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink);border:1px solid var(--rule-strong);padding:1px 4px;margin-inline-end:6px}
+  input,textarea{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--rule-strong);padding:9px 10px;line-height:1.55}
+  input[dir=ltr],textarea[dir=ltr]{font-family:var(--mono);font-size:12.5px}
+  textarea{resize:vertical;min-height:64px}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .item{border:1px solid var(--rule);padding:4px 14px 14px;margin-top:12px;background:rgba(255,255,255,.35)}
+  .item__head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+  .item__name{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:10px 14px;cursor:pointer}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn--ghost{background:transparent;color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn--del{background:transparent;color:var(--accent);border-color:var(--rule-strong);padding:5px 9px;font-size:9.5px}
+  .btn--del:hover{background:var(--accent);color:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .save{position:fixed;inset-inline:0;bottom:0;background:var(--ink);color:var(--paper);padding:12px 20px;display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
+  .save .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .save .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .save .mono{color:rgba(239,235,227,.7)}
+  .status{font-size:13px;margin-top:10px}
+  a{color:inherit}
+  @media(max-width:640px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>تعديل كلام الموقع</h1>
+    <div class="actions">
+      <a class="btn btn--ghost" href="index.html" target="_blank">شوف الموقع</a>
+      <button class="btn btn--ghost" id="reload" type="button">رجّع آخر نسخة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <p style="margin:0 0 10px"><strong>إزاي تستخدمها:</strong> عدّل اللي إنت عايزه هنا، وبعدين دوس <strong>نزّل content.json</strong>. هيحصلك ملف اسمه content.json، حطّه مكان الملف القديم اللي جنب index.html، وخلص. مفيش كود.</p>
+    <p style="margin:0" class="mono" id="loadState">بحمّل content.json…</p>
+  </div>
+  <form id="form" autocomplete="off"></form>
+  <div class="status" id="status"></div>
+</main>
+
+<div class="save">
+  <span class="mono">آخر خطوة</span>
+  <button class="btn" id="download" type="button">نزّل content.json</button>
+  <button class="btn" id="copy" type="button">انسخ الـJSON</button>
+</div>
+
+<script>
+(function(){
+  var root = null;
+  var form = document.getElementById('form');
+  var status = document.getElementById('status');
+  var loadState = document.getElementById('loadState');
+
+  var LABELS = {
+    __root:'كل المحتوى', site:'بيانات الموقع', name:'الاسم', monogram:'الحروف المختصرة', year:'السنة', defaultLang:'اللغة الافتراضية',
+    nav:'قائمة التنقل', id:'المعرّف (متغيّرش)', label:'التسمية',
+    hero:'أول شاشة', eyebrow:'السطر الصغير فوق', location:'المكان', nameLines:'سطور الاسم', lede:'الجملة التعريفية',
+    facts:'البيانات السريعة', value:'القيمة', scroll:'كلمة انزل',
+    work:'الشغل', count:'العدد', items:'المشاريع', number:'الرقم', summary:'الوصف', stack:'التقنيات',
+    status:'الحالة', link:'اللينك', linkLabel:'نص اللينك', linkPending:'نص (اللينك ناقص)',
+    about:'عني', statement:'الجملة الكبيرة', body:'الفقرات',
+    now:'دلوقتي', stamp:'التاريخ',
+    skip:'نص (تخطى للنص)', cta:'زر التواصل', contact:'التواصل', title:'العنوان', email:'الإيميل', github:'جيت هاب (الاسم)', githubUrl:'لينك جيت هاب',
+    whatsapp:'رقم واتساب (سيبه فاضي لو مش عايزه يظهر)', whatsappDisplay:'الرقم زي ما يظهر',
+    footer:'تحت الصفحة', note:'السطر الصغير', rights:'حقوق النشر'
+  };
+
+  function label(key){ return LABELS[key] || key; }
+  function isBi(v){ return v && typeof v === 'object' && !Array.isArray(v) && typeof v.en === 'string' && typeof v.ar === 'string'; }
+  function setAt(path, val){
+    var o = root;
+    for (var i=0;i<path.length-1;i++) o = o[path[i]];
+    o[path[path.length-1]] = val;
+  }
+  function grow(t){ t.style.height='auto'; t.style.height=Math.max(48,t.scrollHeight+4)+'px'; }
+
+  function textField(value, path, key, dir){
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    var id = 'f' + Math.random().toString(36).slice(2,9);
+    var lab = document.createElement('label');
+    lab.setAttribute('for', id);
+    lab.innerHTML = '<span class="pfx">' + (dir==='ltr' ? 'EN' : 'AR') + '</span>' + label(key);
+    var input = document.createElement('textarea');
+    input.id = id;
+    input.dir = dir;
+    input.value = value;
+    input.addEventListener('input', function(){ setAt(path, input.value); grow(input); });
+    wrap.appendChild(lab); wrap.appendChild(input);
+    setTimeout(function(){ grow(input); }, 0);
+    return wrap;
+  }
+
+  function build(value, path, key, host, depth){
+    if (isBi(value)) {
+      var pair = document.createElement('div');
+      pair.className = 'pair';
+      pair.appendChild(textField(value.en, path.concat('en'), key, 'ltr'));
+      pair.appendChild(textField(value.ar, path.concat('ar'), key, 'rtl'));
+      host.appendChild(pair);
+      return;
+    }
+    if (Array.isArray(value)) {
+      var fs = document.createElement('fieldset');
+      var lg = document.createElement('legend');
+      lg.textContent = label(key) + ' · ' + value.length;
+      if (label(key)) fs.appendChild(lg);
+      value.forEach(function(item, i){
+        var box = document.createElement('div');
+        box.className = 'item';
+        var head = document.createElement('div');
+        head.className = 'item__head';
+        var nm = document.createElement('span');
+        nm.className = 'item__name';
+        nm.textContent = '#' + (i+1);
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn btn--del'; del.textContent = 'امسح';
+        del.addEventListener('click', function(){
+          value.splice(i,1); render();
+        });
+        head.appendChild(nm); head.appendChild(del);
+        box.appendChild(head);
+        fs.appendChild(box);
+        build(item, path.concat(i), '', box, depth+1);
+      });
+      var add = document.createElement('button');
+      add.type = 'button'; add.className = 'btn btn--ghost'; add.style.marginTop = '10px';
+      add.textContent = '+ زوّد واحد';
+      add.addEventListener('click', function(){
+        var proto = value.length ? JSON.parse(JSON.stringify(value[value.length-1])) : '';
+        var reset = function(v){
+          if (isBi(v)) { v.en=''; v.ar=''; return v; }
+          if (Array.isArray(v)) { return []; }
+          if (v && typeof v === 'object') { Object.keys(v).forEach(function(k){ v[k]=reset(v[k]); }); return v; }
+          return '';
+        };
+        value.push(reset(proto)); render();
+      });
+      fs.appendChild(add);
+      host.appendChild(fs);
+      return;
+    }
+    if (value && typeof value === 'object') {
+      var fs2 = document.createElement('fieldset');
+      var lg2 = document.createElement('legend');
+      lg2.textContent = label(key);
+      if (label(key)) fs2.appendChild(lg2);
+      Object.keys(value).forEach(function(k){
+        build(value[k], path.concat(k), k, fs2, depth+1);
+      });
+      host.appendChild(fs2);
+      return;
+    }
+    var f = document.createElement('div');
+    f.className = 'field';
+    var id = 'g' + Math.random().toString(36).slice(2,9);
+    var lab = document.createElement('label');
+    lab.setAttribute('for', id); lab.textContent = label(key);
+    var input = document.createElement('input');
+    input.id = id; input.type = 'text'; input.dir = 'ltr'; input.value = value == null ? '' : value;
+    input.addEventListener('input', function(){ setAt(path, input.value); });
+    f.appendChild(lab); f.appendChild(input);
+    host.appendChild(f);
+  }
+
+  function render(){
+    form.textContent = '';
+    build(root, [], '__root', form, 0);
+  }
+
+  function load(){
+    fetch('content.json', {cache:'no-cache'}).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      root = data;
+      loadState.textContent = 'content.json اتقرأ، عدد الأقسام: ' + Object.keys(data).length + ' أقسام';
+      render();
+    }).catch(function(e){
+      loadState.textContent = 'مش قادر أقرا content.json (' + e.message + '). افتح الصفحة من نفس فولدر الموقع على سيرفر، مش بالدبل كليك.';
+    });
+  }
+
+  document.getElementById('reload').addEventListener('click', function(){ status.textContent=''; load(); });
+
+  function payload(){ return JSON.stringify(root, null, 2); }
+
+  document.getElementById('download').addEventListener('click', function(){
+    if (!root) return;
+    var blob = new Blob([payload()], {type:'application/json;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    status.textContent = 'نزل الملف. حطّه مكان content.json القديم في فولدر الموقع، واعمل تحديث للصفحة.';
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!root) return;
+    var text = payload();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ status.textContent='اتنسخ. الصقه في content.json.'; },
+        function(){ status.textContent='المتصفح رفض النسخ. استخدم زر التنزيل.'; });
+    } else {
+      status.textContent = 'المتصفح مش بيسمح بالنسخ هنا. استخدم زر التنزيل.';
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

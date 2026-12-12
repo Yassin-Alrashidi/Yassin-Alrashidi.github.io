@@ -1,0 +1,298 @@
+{
+  "site": {
+    "name": {
+      "en": "Yassin Mostafa",
+      "ar": "ياسين مصطفى"
+    },
+    "monogram": "YM",
+    "year": "2026"
+  },
+  "skip": {
+    "en": "Skip to content",
+    "ar": "تخطى للنص"
+  },
+  "nav": [
+    {
+      "id": "work",
+      "label": {
+        "en": "Work",
+        "ar": "الشغل"
+      }
+    },
+    {
+      "id": "about",
+      "label": {
+        "en": "About",
+        "ar": "عني"
+      }
+    },
+    {
+      "id": "now",
+      "label": {
+        "en": "Now",
+        "ar": "دلوقتي"
+      }
+    }
+  ],
+  "hero": {
+    "eyebrow": {
+      "en": "Portfolio 2026",
+      "ar": "بورتفوليو 2026"
+    },
+    "location": {
+      "en": "Giza, Egypt · GMT+2",
+      "ar": "الجيزة، مصر · GMT+2"
+    },
+    "nameLines": [
+      {
+        "en": "Yassin",
+        "ar": "ياسين"
+      },
+      {
+        "en": "Mostafa",
+        "ar": "مصطفى"
+      }
+    ],
+    "lede": {
+      "en": "I build web experiences and AI interfaces, and I'm learning the engineering behind them properly. Right now I head the AI department at Shadows, a creative agency being built in Egypt. I'm also building a game you control with your hands.",
+      "ar": "ببني تجارب ويب وواجهات ذكاء اصطناعي، وبتعلم الهندسة اللي وراها بجد. دلوقتي مسؤول قسم الذكاء الاصطناعي في شادوز، وكالة تسويق إبداعي لسه بتتبني في مصر، وببني لعبة بتتحكم فيها بإيدك."
+    },
+    "facts": [
+      {
+        "label": {
+          "en": "Role",
+          "ar": "الدور"
+        },
+        "value": {
+          "en": "Head of AI, Shadows",
+          "ar": "مسؤول قسم الـAI في شادوز"
+        }
+      },
+      {
+        "label": {
+          "en": "Studying",
+          "ar": "الدراسة"
+        },
+        "value": {
+          "en": "Mass Communication, Suez University",
+          "ar": "إعلام، جامعة السويس"
+        }
+      },
+      {
+        "label": {
+          "en": "Building",
+          "ar": "بابني"
+        },
+        "value": {
+          "en": "ARCANUM, a hand-controlled 3D game",
+          "ar": "ARCANUM، لعبة 3D بالإيد"
+        }
+      },
+      {
+        "label": {
+          "en": "Learning",
+          "ar": "بتعلم"
+        },
+        "value": {
+          "en": "Python, on a 90-day plan",
+          "ar": "بايثون على خطة 90 يوم"
+        }
+      }
+    ],
+    "scroll": {
+      "en": "Scroll",
+      "ar": "انزل"
+    }
+  },
+  "work": {
+    "label": {
+      "en": "Selected work",
+      "ar": "شغل مختار"
+    },
+    "count": {
+      "en": "Three projects",
+      "ar": "تلات مشاريع"
+    },
+    "items": [
+      {
+        "number": "01",
+        "name": {
+          "en": "ARCANUM",
+          "ar": "ARCANUM"
+        },
+        "summary": {
+          "en": "A 3D browser game played with your hands. You say a spell's name and draw its sign in the air; keyboard and gesture control run in the same session, and you can mix them mid-fight.",
+          "ar": "لعبة 3D في المتصفح بتتلعب بإيدك. بتقول اسم التعويذة وترسم رمزها في الهوا، والكيبورد والإيد شغالين مع بعض في نفس اللحظة، وتقدر تخلط بينهم في نص الخناقة."
+        },
+        "stack": "Three.js · MediaPipe · Electron",
+        "year": "2026",
+        "status": {
+          "en": "In development",
+          "ar": "تحت التطوير"
+        },
+        "link": "",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      },
+      {
+        "number": "02",
+        "name": {
+          "en": "Shadows CRM",
+          "ar": "شادوز CRM"
+        },
+        "summary": {
+          "en": "The internal app the agency runs on: accounts with roles, attendance, tasks, team chat and a private activity log. The team uses it every day, on phones and on desktop.",
+          "ar": "الأبلكيشن الداخلي اللي الوكالة شغالة عليه: حسابات بصلاحيات، حضور، تاسكات، شات للفريق، وسجل نشاط خاص. الفريق بيستخدمه كل يوم، على الموبايل وعلى الكمبيوتر."
+        },
+        "stack": "Web app · Supabase · Android build",
+        "year": "2026",
+        "status": {
+          "en": "Live with the team",
+          "ar": "شغال مع الفريق"
+        },
+        "link": "",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      },
+      {
+        "number": "03",
+        "name": {
+          "en": "Client web work",
+          "ar": "مواقع كلاينتس"
+        },
+        "summary": {
+          "en": "Sites for the agency's clients: storefronts and landing pages, designed and built end to end, in Arabic and English.",
+          "ar": "مواقع لعملاء الوكالة: متاجر وصفحات هبوط، من التصميم للتنفيذ، بالعربي والإنجليزي."
+        },
+        "stack": "HTML · CSS · JavaScript",
+        "year": "2026",
+        "status": {
+          "en": "Ongoing",
+          "ar": "مستمر"
+        },
+        "link": "",
+        "linkLabel": {
+          "en": "Open",
+          "ar": "افتح"
+        }
+      }
+    ],
+    "linkPending": {
+      "en": "",
+      "ar": ""
+    }
+  },
+  "about": {
+    "label": {
+      "en": "About",
+      "ar": "عني"
+    },
+    "statement": {
+      "en": "I'd rather understand what I build than only direct it.",
+      "ar": "أنا بحب أفهم اللي ببنيه، مش بس أوجّه اللي بيتبني."
+    },
+    "body": [
+      {
+        "en": "I'm Yassin, 37, based in Giza. I run the AI department at Shadows, a creative marketing agency that's still being put together, which means most weeks I'm the one deciding what the AI side of the company actually does.",
+        "ar": "أنا ياسين، 37 سنة، من الجيزة. مسؤول قسم الذكاء الاصطناعي في شادوز، وكالة تسويق إبداعي لسه بتتجمّع، يعني أغلب الأسابيع أنا اللي بيحدد القسم ده بيعمل إيه أصلاً."
+      },
+      {
+        "en": "My background isn't technical on paper. I'm in my first year of Mass Communication at Suez University, in the Marketing and Public Relations department. Everything I build, I learned by building it, with AI tools as the thing I argue with. That's why I started a 90-day Python plan: I want to read my own code, not just describe what I want it to do.",
+        "ar": "خلفيتي مش تقنية على الورق. أنا في أول سنة إعلام في جامعة السويس، قسم علاقات عامة وإعلان. كل حاجة ببنيها اتعلمتها وأنا ببنيها، والـAI هو اللي بجادلني في النص. وده بالظبط سبب إن بدأت خطة 90 يوم بايثون: عايز أقرا الكود بتاعي، مش أقول عايز إيه وأستنى."
+      },
+      {
+        "en": "What I care about in the work: pages that stay fast on a cheap phone, Arabic that reads like Arabic and not a translation, and interfaces that don't have to explain themselves twice.",
+        "ar": "اللي يهمني في الشغل: صفحات تفضل سريعة على موبايل رخيص، عربي مقروء زي ما العربي المفروض يتقرأ مش ترجمة، وواجهات مش محتاجة تشرح نفسها مرتين."
+      }
+    ]
+  },
+  "now": {
+    "label": {
+      "en": "Now",
+      "ar": "دلوقتي"
+    },
+    "stamp": {
+      "en": "As of December 2026",
+      "ar": "آخر تحديث: ديسمبر 2026"
+    },
+    "items": [
+      {
+        "label": {
+          "en": "Work",
+          "ar": "شغل"
+        },
+        "value": {
+          "en": "Head of AI at Shadows",
+          "ar": "مسؤول قسم الـAI في شادوز"
+        }
+      },
+      {
+        "label": {
+          "en": "Studying",
+          "ar": "دراسة"
+        },
+        "value": {
+          "en": "Mass Communication, Marketing & PR, Suez University, first year",
+          "ar": "إعلام، علاقات عامة وإعلان، جامعة السويس، سنة أولى"
+        }
+      },
+      {
+        "label": {
+          "en": "Learning",
+          "ar": "بتعلم"
+        },
+        "value": {
+          "en": "Python, on a 90-day plan",
+          "ar": "بايثون على خطة 90 يوم"
+        }
+      },
+      {
+        "label": {
+          "en": "Building",
+          "ar": "ببني"
+        },
+        "value": {
+          "en": "ARCANUM, stage one: one level, three spells, a domain",
+          "ar": "ARCANUM، المرحلة الأولى: مستوى واحد، 3 تعويذات، ودومين"
+        }
+      }
+    ]
+  },
+  "contact": {
+    "label": {
+      "en": "Contact",
+      "ar": "كلمني"
+    },
+    "title": {
+      "en": "Let's build something",
+      "ar": "خلينا نبني حاجة"
+    },
+    "body": {
+      "en": "Email is the fastest way to reach me. Tell me what you're building and I'll write back.",
+      "ar": "الإيميل أسرع طريقة توصلني. قولي بتعمل إيه وأنا هرجعلك."
+    },
+    "email": "yvssin.shdw@gmail.com",
+    "github": "Yassin-Alrashidi",
+    "githubUrl": "https://github.com/Yassin-Alrashidi",
+    "whatsapp": "",
+    "whatsappDisplay": "",
+    "cta": {
+      "en": "Contact",
+      "ar": "كلمني"
+    }
+  },
+  "footer": {
+    "note": {
+      "en": "Type: IBM Plex. No images, no video. It loads on anything.",
+      "ar": "خطوط الموقع IBM Plex. مفيش صور ولا فيديو، بيفتح على أي جهاز."
+    },
+    "rights": {
+      "en": "© 2026 Yassin Mostafa",
+      "ar": "© 2026 ياسين مصطفى"
+    }
+  }
+}
