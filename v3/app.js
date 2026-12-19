@@ -1015,6 +1015,7 @@ let tiles = [];
 let chromeTex = null;
 let ascentTex = null;
 let portraitEl = null, portraitInit = false, hdrEl = null, barEl = null, wmEl = null, lastY = 0, vh0 = innerHeight;
+let wmStatic = matchMedia('(max-width:900px)').matches;
 let closingEl = null, heroEl = null;
 
 // one statement per beat: hold, then move to the next cloud state inside the beat
@@ -1096,6 +1097,7 @@ function layoutXH() {
 
 function resize() {
   VW = innerWidth; VH = innerHeight;
+  wmStatic = matchMedia('(max-width:900px)').matches;
   layoutXH();
   DPR = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(VW * DPR);
@@ -1219,7 +1221,10 @@ function frame(now) {
 
   // --- hero wordmark is a rendered still now, moved with the scroll
   if (wmEl) {
-    wmEl.style.transform = 'translate(-50%,-50%) translateY(' + (-scrollY * 0.18).toFixed(2) + 'px) translateX(' + ((px - VW / 2) * 0.02).toFixed(2) + 'px)';
+    const wmDy = (-scrollY * 0.18).toFixed(2), wmDx = ((px - VW / 2) * 0.02).toFixed(2);
+    wmEl.style.transform = wmStatic
+      ? 'translateY(' + wmDy + 'px) translateX(' + wmDx + 'px)'
+      : 'translate(-50%,-50%) translateY(' + wmDy + 'px) translateX(' + wmDx + 'px)';
     wmEl.style.opacity = String(1 - clamp((scrollY - vh * 0.12) / (vh * 0.62), 0, 1));
   }
 

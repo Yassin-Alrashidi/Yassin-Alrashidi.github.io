@@ -168,7 +168,7 @@ main{position:relative;z-index:3}
 
 /* ---------- work ---------- */
 .work{padding:clamp(40px,6vh,72px) 0 clamp(64px,10vh,120px)}
-.work .grid{column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(56px,7.7vw,111px)}
+.work .grid{column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(24px,3vw,44px)}
 .tile{grid-column:var(--s) / span var(--w);grid-row:var(--r);align-self:start}
 .frame{position:relative;width:100%;aspect-ratio:var(--ratio,1)}
 .frame.shot{overflow:hidden;background:#0B0B0A}
@@ -279,12 +279,14 @@ footer .grid{
   #bar{font-size:9px;padding-bottom:14px;letter-spacing:.05em}
   #rail{right:6px;top:76px;bottom:76px}
   .hero{min-height:560px}
-  .hero .grid{padding-top:88px;padding-bottom:56px;grid-template-rows:auto auto 1fr auto}
-  .hero-a{grid-column:1 / span 8;grid-row:1}
+  .hero .grid{padding-top:80px;padding-bottom:46px;grid-template-rows:auto auto auto auto;align-content:space-between}
+  .hero-a{grid-column:1 / span 10;grid-row:1}
+  .hero-a .role{font-size:clamp(20px,5.4vw,27px)}
   .hero-b{display:none}
   .hero-c{grid-column:1 / span 12;grid-row:2;margin-top:18px}
-  .hero-c .mono{font-size:13px;line-height:1.5}
-  .headline{grid-column:1 / span 12;grid-row:4;font-size:clamp(30px,9.6vw,54px)}
+  .hero-c .mono{font-size:16px;line-height:1.48}
+  .headline{grid-column:1 / span 12;grid-row:4;font-size:clamp(32px,12.4vw,60px);margin-top:clamp(-30px,-5vw,-14px)}
+  .hero .wm{position:static;left:auto;top:auto;width:86vw;max-width:560px;margin:0 auto;transform:none;grid-column:1 / -1;grid-row:3;justify-self:center}
   .xh{display:none}
   .sig{left:-10px;top:-26px;font-size:44px}
   .wcard .frame.plate .chip{top:0}
