@@ -41,12 +41,12 @@ function stepScroll() {
 /* ---------------- chrome ---------------- */
 const clockEl = $('#clock'), coordsEl = $('#coords'), pctEl = $('#pct'), railFill = $('#rail i');
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false });
-let mx = 0, my = 0, px = 0, py = 0;
+let mx = 0, my = 0, px = 0, py = 0, ptrMoved = false;
 
 addEventListener('pointermove', e => {
-  mx = e.clientX; my = e.clientY;
+  mx = e.clientX; my = e.clientY; ptrMoved = true;
   const r = e.target && e.target.closest ? e.target.closest('a') : null;
-  document.body.style.cursor = r ? 'pointer' : 'default';
+  document.body.style.cursor = document.documentElement.classList.contains('cur') ? 'none' : (r ? 'pointer' : 'default');
 }, { passive: true });
 
 function tickChrome() {
@@ -297,23 +297,28 @@ const canvas = $('#gl');
 const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', depth: true });
 let VW = innerWidth, VH = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2);
 
-function shader(type, src) {
-  const s = gl.createShader(type);
-  gl.shaderSource(s, src); gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s), src);
+function shader(type, src, g) {
+  g = g || gl;
+  const s = g.createShader(type);
+  g.shaderSource(s, src); g.compileShader(s);
+  if (!g.getShaderParameter(s, g.COMPILE_STATUS)) {
+    const log = g.getShaderInfoLog(s);
+    throw new Error('shader compile failed: ' + log);
+  }
   return s;
 }
-function program(vs, fs) {
-  const p = gl.createProgram();
-  gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
-  gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.warn(gl.getProgramInfoLog(p));
+function program(vs, fs, g) {
+  g = g || gl;
+  const p = g.createProgram();
+  g.attachShader(p, shader(g.VERTEX_SHADER, vs, g));
+  g.attachShader(p, shader(g.FRAGMENT_SHADER, fs, g));
+  g.linkProgram(p);
+  if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error('program link failed: ' + g.getProgramInfoLog(p));
   const u = {}, a = {};
-  const nu = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-  for (let i = 0; i < nu; i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); }
-  const na = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES);
-  for (let i = 0; i < na; i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); }
+  const nu = g.getProgramParameter(p, g.ACTIVE_UNIFORMS);
+  for (let i = 0; i < nu; i++) { const n = g.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = g.getUniformLocation(p, n); }
+  const na = g.getProgramParameter(p, g.ACTIVE_ATTRIBUTES);
+  for (let i = 0; i < na; i++) { const n = g.getActiveAttrib(p, i).name; a[n] = g.getAttribLocation(p, n); }
   return { p, u, a };
 }
 
@@ -341,6 +346,54 @@ const quadBuf = gl.createBuffer();
 gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,0,0, 1,0,1,0, 0,1,0,1, 1,1,1,1]), gl.STATIC_DRAW);
 
+/* ---------- 1b. hero field: light ground, deep red shafts, bloom ---------- */
+const BG = program(`#version 300 es
+in vec2 a_p; in vec2 a_uv;
+uniform vec4 u_rect; uniform vec2 u_vp;
+out vec2 v_uv;
+void main(){
+  v_uv = a_uv;
+  vec2 p = vec2(u_rect.x + a_p.x * u_rect.z, u_rect.y + a_p.y * u_rect.w);
+  gl_Position = vec4(p.x / u_vp.x * 2.0 - 1.0, 1.0 - p.y / u_vp.y * 2.0, 0.0, 1.0);
+}`, `#version 300 es
+precision highp float;
+in vec2 v_uv;
+uniform vec2 u_size;
+out vec4 o;
+void main(){
+  float asp = u_size.x / max(1.0, u_size.y);
+  vec2 p = v_uv;
+  vec2 q = vec2(p.x * asp, 1.0 - p.y);
+  // two crossing sets of shafts, the way their sky lays light down
+  float a1 = 0.58, a2 = -0.34;
+  float d1 = cos(a1) * q.x - sin(a1) * q.y;
+  float d2 = cos(a2) * q.x - sin(a2) * q.y;
+  float w1 = exp(-pow((d1 - 0.42) / 0.078, 2.0));
+  float c1 = exp(-pow((d1 - 0.42) / 0.026, 2.0));
+  float w2 = exp(-pow((d2 - 0.34) / 0.092, 2.0));
+  float c2 = exp(-pow((d2 - 0.34) / 0.032, 2.0));
+
+  // one lit field, edge to edge: rose at the rim, warm light through the middle
+  vec3 rim  = vec3(0.850, 0.455, 0.442);
+  vec3 mid  = vec3(0.978, 0.800, 0.782);
+  vec3 hot  = vec3(1.000, 0.960, 0.948);
+  float rr = length((p - vec2(0.50, 0.46)) * vec2(asp * 0.92, 1.0));
+  float f = smoothstep(0.08, 1.02, rr);
+  vec3 col = mix(mid, rim, f * 0.88);
+  // the shafts read as light inside the field, not as bands laid over the page
+  float sh = clamp(w1 * 0.72 + w2 * 0.58, 0.0, 1.0);
+  col = mix(col, hot, sh * 0.58);
+  col += vec3(1.0, 0.978, 0.968) * (c1 * 0.55 + c2 * 0.34) * 0.42;
+  col += vec3(1.0, 0.975, 0.960) * clamp(c1 * c2 * 3.0, 0.0, 1.0) * 0.42;
+  // warm pool under the headline so the black type keeps its ground
+  vec2 hp = (p - vec2(0.17, 0.845)) * vec2(asp, 1.0);
+  col = mix(col, vec3(0.985, 0.905, 0.890), exp(-dot(hp, hp) / 0.060) * 0.62);
+  // vermilion only at the far corners
+  float vg = smoothstep(0.78, 1.30, rr);
+  col = mix(col, vec3(0.700, 0.210, 0.225), vg * 0.30);
+  o = vec4(col, 1.0);
+}`);
+
 /* ---------- 2. chrome word ---------- */
 const CHROME = program(`#version 300 es
 in vec2 a_p;
@@ -356,32 +409,10 @@ in vec2 v_uv;
 uniform sampler2D u_tex;
 uniform vec2 u_shift; uniform float u_alpha;
 out vec4 o;
-
-vec3 chrome(vec3 n, vec3 v, float h){
-  float y = n.y;
-  float e = 0.11;
-  e += 0.89 * (smoothstep(-0.05, 0.05, y) - smoothstep(0.15, 0.40, y));
-  e += 0.46 * smoothstep(0.42, 0.88, y);
-  vec3 c = vec3(e);
-  c = mix(vec3(0.055, 0.055, 0.065), c, smoothstep(-0.38, -0.03, y));
-  c *= mix(vec3(0.86, 0.92, 1.0), vec3(1.0), smoothstep(-0.85, 0.25, n.x));
-  vec3 L = normalize(vec3(-0.30, 0.55, 0.78));
-  c += vec3(1.0) * pow(max(dot(reflect(-v, n), L), 0.0), 150.0) * 2.6;
-  c *= mix(0.34, 1.0, smoothstep(0.10, 0.90, h));
-  return c;
-}
 void main(){
   vec4 t = texture(u_tex, v_uv + u_shift);
   if (t.a < 0.02) discard;
-  float h = t.b;
-  float nx = t.r * 2.0 - 1.0, ny = t.g * 2.0 - 1.0;
-  float nz = sqrt(max(0.001, 1.0 - nx * nx - ny * ny));
-  vec3 n = vec3(nx, ny, nz);
-  // slight cylindrical bend so the reflection sweeps across the word
-  n = normalize(n + vec3((v_uv.x - 0.5) * 0.78, (v_uv.y - 0.5) * 0.20 + 0.06, 0.0));
-  vec3 v = normalize(vec3((v_uv.x - 0.5) * 0.5, (v_uv.y - 0.5) * 0.5, 1.0));
-  vec3 c = chrome(n, v, h);
-  o = vec4(c, t.a * u_alpha);
+  o = vec4(t.rgb, t.a * u_alpha);
 }`);
 
 /* ---------- 3. point cloud ---------- */
@@ -399,15 +430,15 @@ vec3 scatter(vec3 s){
   return v;
 }
 vec3 solid(vec3 s){
-  float f = floor(s.x * 6.0);
-  vec2 uv = vec2(fract(s.y * 6.0), fract(s.z * 6.0)) - 0.5;
-  vec3 h = vec3(4.3, 6.1, 2.7);
-  if (f < 1.0) return vec3( h.x, uv.x * 2.0 * h.y, uv.y * 2.0 * h.z);
-  if (f < 2.0) return vec3(-h.x, uv.x * 2.0 * h.y, uv.y * 2.0 * h.z);
-  if (f < 3.0) return vec3(uv.x * 2.0 * h.x,  h.y, uv.y * 2.0 * h.z);
-  if (f < 4.0) return vec3(uv.x * 2.0 * h.x, -h.y, uv.y * 2.0 * h.z);
-  if (f < 5.0) return vec3(uv.x * 2.0 * h.x, uv.y * 2.0 * h.y,  h.z);
-  return vec3(uv.x * 2.0 * h.x, uv.y * 2.0 * h.y, -h.z);
+  // volumetric ellipsoid: points fill the volume, so it reads as a cloud with depth
+  float u = fract(s.x * 7.31) * 2.0 - 1.0;
+  float v = fract(s.y * 5.17);
+  float w = fract(s.z * 6.53) * 6.2831853;
+  float r = pow(v, 0.42);
+  float rr = sqrt(max(0.0, 1.0 - u * u));
+  vec3 p = vec3(rr * cos(w), u, rr * sin(w)) * r;
+  p += (vec3(fract(s.z * 31.7), fract(s.x * 17.3), fract(s.y * 23.9)) - 0.5) * 0.55;
+  return p * vec3(8.6, 5.6, 8.6);
 }
 vec3 burst(vec3 s){
   vec3 d = normalize(s - 0.5 + 0.0001);
@@ -463,27 +494,42 @@ void main(){
 }`);
 
 /* ---------- 4. cursor arrow ---------- */
-const MAT = program(`#version 300 es
+const MAT_VS = `#version 300 es
 in vec3 a_p; in vec3 a_n;
 uniform mat4 u_proj; uniform mat4 u_view; uniform mat4 u_model;
-out vec3 v_n;
+out vec3 v_n; out vec3 v_p;
 void main(){
   v_n = normalize(mat3(u_model) * a_n);
+  v_p = a_p;
   gl_Position = u_proj * u_view * u_model * vec4(a_p, 1.0);
-}`, `#version 300 es
+}`;
+const MAT_FS = `#version 300 es
 precision highp float;
-in vec3 v_n;
+in vec3 v_n; in vec3 v_p;
 uniform float u_alpha;
 out vec4 o;
 void main(){
   vec3 n = normalize(v_n);
-  float t = n.y * 0.5 + 0.5;
-  vec3 c = mix(vec3(0.05,0.05,0.06), vec3(0.90,0.94,1.0), smoothstep(0.42,0.62,t));
-  c += vec3(1.0) * exp(-pow((t - 0.66) * 9.0, 2.0)) * 1.1;
-  c += vec3(1.0) * pow(max(n.z, 0.0), 6.0) * 0.9;
-  c = mix(c, vec3(0.45,0.60,1.0), pow(1.0 - max(n.z,0.0), 3.0) * 0.45);
-  o = vec4(c, u_alpha);
-}`);
+  vec3 L1 = normalize(vec3(-0.45, 0.62, 0.65));
+  vec3 L2 = normalize(vec3(0.70, -0.25, 0.66));
+  vec3 H1 = normalize(L1 + vec3(0.0, 0.0, 1.0));
+  vec3 H2 = normalize(L2 + vec3(0.0, 0.0, 1.0));
+  float d1 = max(0.0, dot(n, L1));
+  float s1 = pow(max(0.0, dot(n, H1)), 150.0) * 4.0;
+  float s2 = pow(max(0.0, dot(n, H2)), 40.0) * 0.55;
+  float fr = pow(1.0 - max(n.z, 0.0), 2.2);
+  float up = clamp(v_p.y * 1.05 + 0.52, 0.0, 1.0);
+  vec3 c = mix(vec3(0.36, 0.014, 0.022), vec3(0.74, 0.075, 0.088), up);
+  c *= 0.72 + 0.30 * d1;
+  c *= 1.0 - 0.34 * pow(max(0.0, -n.y), 1.1);
+  float hot = exp(-(pow(v_p.x + 0.02, 2.0) * 26.0 + pow(v_p.y - 0.10, 2.0) * 12.0));
+  c += vec3(1.0, 0.96, 0.93) * (s1 + s2 + hot * 0.10);
+  c += vec3(1.0, 0.97, 0.95) * pow(max(0.0, dot(n, normalize(vec3(-0.50, 0.78, 0.48)))), 22.0) * 1.15;
+  c = mix(c, vec3(1.0, 0.92, 0.90), fr * 0.26 * (0.30 + 0.70 * d1));
+  float al = u_alpha * mix(0.86, 1.0, clamp(up * 1.2, 0.0, 1.0));
+  o = vec4(c, al);
+}`;
+const MAT = program(MAT_VS, MAT_FS);
 
 /* ---------- math ---------- */
 function persp(fovy, aspect, near, far) {
@@ -521,51 +567,306 @@ function texFromCanvas(c, flip) {
   return { t, w: c.width, h: c.height };
 }
 
-/* chrome word: mask -> normal map */
-function chromeWordTexture(word) {
-  const W = 1400, H = 420;
-  const c = mkCanvas(W, H), x = c.getContext('2d');
-  x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#fff';
-  x.font = '700 300px "TikTok Sans", sans-serif';
+
+/* ---------- glossy script wordmark: exact distance field -> dome normals -> glass ---------- */
+function sdfFromText(word, fontSpec, bigW, bigH, fs, pad) {
+  const probe = mkCanvas(bigW, bigH), px = probe.getContext('2d');
+  px.fillStyle = '#000'; px.fillRect(0, 0, bigW, bigH);
+  px.font = fontSpec; px.fillStyle = '#fff';
+  px.textAlign = 'center'; px.textBaseline = 'middle';
+  px.fillText(word, bigW / 2, bigH / 2);
+  const d0 = px.getImageData(0, 0, bigW, bigH).data;
+  let minX = bigW, maxX = -1, minY = bigH, maxY = -1;
+  for (let y = 0; y < bigH; y++) for (let xx = 0; xx < bigW; xx++) {
+    if (d0[(y * bigW + xx) * 4] > 127) {
+      if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+  }
+  if (maxX < 0) { minX = 0; minY = 0; maxX = bigW - 1; maxY = bigH - 1; }
+
+  const SS = 2;
+  const W = (maxX - minX + 1) + pad * 2;
+  const H = (maxY - minY + 1) + pad * 2;
+  const SW = W * SS, SH = H * SS;
+  const c = mkCanvas(SW, SH), x = c.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, SW, SH);
+  x.save(); x.scale(SS, SS); x.translate(pad - minX, pad - minY);
+  x.font = fontSpec; x.fillStyle = '#fff';
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText(word, W / 2, H / 2 + 10);
-  const img = x.getImageData(0, 0, W, H).data;
-  const m = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) m[i] = img[i*4] > 127 ? 1 : 0;
-  // two-pass chamfer distance inside the glyphs
-  const d = new Float32Array(W * H);
-  const BIG = 1e6;
-  for (let i = 0; i < W * H; i++) d[i] = m[i] ? BIG : 0;
-  const d1 = 1, d2 = 1.4142;
-  for (let y = 1; y < H; y++) for (let xx = 1; xx < W - 1; xx++) {
-    const i = y * W + xx; if (!m[i]) continue;
-    d[i] = Math.min(d[i], d[i-1] + d1, d[i-W] + d1, d[i-W-1] + d2, d[i-W+1] + d2);
-  }
-  for (let y = H - 2; y >= 0; y--) for (let xx = W - 2; xx >= 1; xx--) {
-    const i = y * W + xx; if (!m[i]) continue;
-    d[i] = Math.min(d[i], d[i+1] + d1, d[i+W] + d1, d[i+W+1] + d2, d[i+W-1] + d2);
-  }
-  const out = new Uint8Array(W * H * 4);
-  const R = 13;
-  const hOf = (dd) => Math.pow(Math.max(0, 1 - Math.pow((R - dd) / R, 2)), 0.45);
-  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
-    const i = y * W + xx, o4 = i * 4;
-    const inside = m[i];
-    const dist = Math.min(d[i], R);
-    const hgt = inside ? hOf(dist) : 0;
-    const hAt = (px, py) => {
-      px = clamp(px, 0, W - 1); py = clamp(py, 0, H - 1);
-      const j2 = py * W + px; if (!m[j2]) return 0;
-      return hOf(Math.min(d[j2], R));
+  x.fillText(word, bigW / 2, bigH / 2);
+  x.restore();
+
+  const img = x.getImageData(0, 0, SW, SH).data;
+  const SN = SW * SH;
+  const inside = new Uint8Array(SN);
+  for (let i = 0; i < SN; i++) inside[i] = img[i * 4] > 127 ? 1 : 0;
+  const edt = (target) => {
+    const dx = new Int16Array(SN), dy = new Int16Array(SN), d = new Float32Array(SN);
+    for (let i = 0; i < SN; i++) {
+      if (inside[i] === target) { dx[i] = 0; dy[i] = 0; d[i] = 0; }
+      else { d[i] = 1e9; }
+    }
+    const cmp = (i, ox, oy) => {
+      const k = i + oy * SW + ox;
+      const jx = dx[k] + ox, jy = dy[k] + oy;
+      const dd = jx * jx + jy * jy;
+      if (dd < d[i]) { d[i] = dd; dx[i] = jx; dy[i] = jy; }
     };
-    let nx = (hAt(xx - 2, y) - hAt(xx + 2, y)) * 0.55;
-    let ny = (hAt(xx, y - 2) - hAt(xx, y + 2)) * 0.55;
-    const l = Math.hypot(nx, ny, 1) || 1;
-    out[o4]     = Math.round((nx / l * 0.5 + 0.5) * 255);
-    out[o4 + 1] = Math.round((ny / l * 0.5 + 0.5) * 255);
-    out[o4 + 2] = Math.round(clamp(hgt, 0, 1) * 255);
-    out[o4 + 3] = inside ? Math.round(clamp(dist + 0.5, 0, 1) * 255) : 0;
+    for (let y = 0; y < SH; y++) for (let xx = 0; xx < SW; xx++) {
+      const i = y * SW + xx;
+      if (xx > 0) cmp(i, -1, 0);
+      if (y > 0) { cmp(i, 0, -1); if (xx > 0) cmp(i, -1, -1); if (xx < SW - 1) cmp(i, 1, -1); }
+    }
+    for (let y = SH - 1; y >= 0; y--) for (let xx = SW - 1; xx >= 0; xx--) {
+      const i = y * SW + xx;
+      if (xx < SW - 1) cmp(i, 1, 0);
+      if (y < SH - 1) { cmp(i, 0, 1); if (xx < SW - 1) cmp(i, 1, 1); if (xx > 0) cmp(i, -1, 1); }
+    }
+    return d;
+  };
+  const dIn = edt(1), dOut = edt(0);
+  const sdHi = new Float32Array(SN);
+  for (let i = 0; i < SN; i++) sdHi[i] = inside[i] ? Math.sqrt(dOut[i]) : -Math.sqrt(dIn[i]);
+  const n = W * H;
+  const sd = new Float32Array(n);
+  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+    let a = 0;
+    for (let oy = 0; oy < SS; oy++) {
+      const row = (y * SS + oy) * SW + xx * SS;
+      for (let ox = 0; ox < SS; ox++) a += sdHi[row + ox];
+    }
+    sd[y * W + xx] = a / (SS * SS);
+  }
+  const sm = new Float32Array(n);
+  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+    let a = 0, k = 0;
+    for (let oy = -1; oy <= 1; oy++) {
+      const yy = y + oy; if (yy < 0 || yy >= H) continue;
+      for (let ox = -1; ox <= 1; ox++) {
+        const x2 = xx + ox; if (x2 < 0 || x2 >= W) continue;
+        a += sd[yy * W + x2]; k++;
+      }
+    }
+    sm[y * W + xx] = a / k;
+  }
+  return { sd: sm, W, H };
+}
+
+function glossScriptTexture(word) {
+  const fs = 560;
+  const { sd, W, H } = sdfFromText(word, '400 ' + fs + 'px "Pacifico", cursive', 2400, 1400, fs, 60);
+
+  const n = W * H;
+  const BW = Math.max(10, fs * 0.052);       // bevel width in texture px
+  const hg = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const d = sd[i]; hg[i] = d > 0 ? 1 - Math.exp(-d / BW) : 0; }
+
+  const nrm = (a, b, c) => { const l = Math.hypot(a, b, c) || 1; return [a / l, b / l, c / l]; };
+  const L1 = nrm(-0.46, 0.58, 0.67), L2 = nrm(0.58, -0.34, 0.74);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const H1 = nrm(L1[0], L1[1], L1[2] + 1), H2 = nrm(L2[0], L2[1], L2[2] + 1);
+
+  const out = new Uint8Array(n * 4);
+  const K = BW * 1.15;
+  const GLOW = 26;
+  const SPOT = [[0.17, 0.42, 0.034, 1.10], [0.47, 0.33, 0.026, 0.95], [0.79, 0.50, 0.030, 0.90]];
+  for (let y = 0; y < H; y++) {
+    const ty = y / H;
+    const band = Math.exp(-Math.pow((ty - 0.34) * 7.4, 2)) * 1.15 + Math.exp(-Math.pow((ty - 0.60) * 16.0, 2)) * 0.30;
+    for (let xx = 0; xx < W; xx++) {
+      const i = y * W + xx, o4 = i * 4;
+      const aIn = sd[i];
+      if (aIn < -GLOW) { out[o4 + 3] = 0; continue; }
+      if (aIn < 0) {
+        const gl = Math.exp(aIn / (GLOW * 0.42)) * 0.42;
+        out[o4] = 255; out[o4 + 1] = 244; out[o4 + 2] = 238;
+        out[o4 + 3] = Math.round(gl * 255);
+        continue;
+      }
+      const xm = xx > 0 ? i - 1 : i, xp = xx < W - 1 ? i + 1 : i;
+      const ym = y > 0 ? i - W : i, yp = y < H - 1 ? i + W : i;
+      const gx = (hg[xp] - hg[xm]) * 0.5 * K, gy = (hg[yp] - hg[ym]) * 0.5 * K;
+      const N = nrm(-gx, -gy, 1);
+      const d1 = Math.max(0, dot(N, L1));
+      const s1 = Math.pow(Math.max(0, dot(N, H1)), 240) * 3.20;
+      const s2 = Math.pow(Math.max(0, dot(N, H2)), 30) * 0.18;
+      const fr = Math.pow(1 - Math.max(0, N[2]), 2.0);
+      const hgt = hg[i];
+      const up = 1 - ty;
+      let r = 0.34 + (0.86 - 0.34) * up;
+      let g = 0.018 + (0.135 - 0.018) * up;
+      let b = 0.024 + (0.145 - 0.024) * up;
+      const shade = 0.62 + 0.38 * d1;
+      r *= shade; g *= shade; b *= shade;
+      const low = Math.max(0, N[1]);
+      const inner = 1 - 0.62 * Math.pow(low, 0.95);
+      r *= inner; g *= inner; b *= inner;
+      const refl = band * (0.25 + 0.75 * hgt) * 0.70;
+      let hot = 0;
+      const px2 = xx / W, py2 = y / H;
+      for (let k = 0; k < SPOT.length; k++) {
+        const ddx = px2 - SPOT[k][0], ddy = py2 - SPOT[k][1];
+        hot += Math.exp(-(ddx * ddx + ddy * ddy) / (SPOT[k][2] * SPOT[k][2])) * SPOT[k][3];
+      }
+      hot *= 0.55 + 0.45 * hgt;
+      const topRim = Math.pow(Math.max(0, -N[1]), 3.0) * 0.85 * (0.4 + 0.6 * fr);
+      r += s1 + s2 * 0.92 + fr * 0.55 + refl + hot + topRim;
+      g += s1 * 0.97 + s2 * 0.90 + fr * 0.45 + refl * 0.97 + hot * 0.97 + topRim * 0.96;
+      b += s1 * 0.95 + s2 * 0.88 + fr * 0.43 + refl * 0.95 + hot * 0.95 + topRim * 0.94;
+      const edge = Math.min(1, Math.max(0, (aIn + 1.6) / 1.6));
+      const alpha = 0.78 * edge;
+      out[o4]     = Math.min(255, Math.round(r * 255));
+      out[o4 + 1] = Math.min(255, Math.round(g * 255));
+      out[o4 + 2] = Math.min(255, Math.round(b * 255));
+      out[o4 + 3] = Math.round(alpha * 255);
+    }
+  }
+  const tc = mkCanvas(W, H);
+  tc.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(out), W, H), 0, 0);
+  return texFromCanvas(tc, false);
+}
+
+/* chrome word: high-res mask -> exact distance field -> even bevel normal map */
+function chromeWordTexture(word) {
+  const SS = 2;                       // supersample for a smooth distance field
+  const W = 2000, H = 640;            // texture size
+  const SW = W * SS, SH = H * SS;
+
+  const c = mkCanvas(SW, SH), x = c.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, SW, SH);
+  let fs = 560 * SS;
+  x.font = '800 ' + fs + 'px "TikTok Sans", sans-serif';
+  const w0 = x.measureText(word).width || 1;
+  fs = Math.floor(fs * (SW * 0.90) / w0);
+  x.font = '800 ' + fs + 'px "TikTok Sans", sans-serif';
+  x.fillStyle = '#fff';
+  x.textAlign = 'center';
+  x.textBaseline = 'alphabetic';
+  const m = x.measureText(word);
+  const asc = m.actualBoundingBoxAscent || fs * 0.72;
+  const desc = m.actualBoundingBoxDescent || 0;
+  x.fillText(word, SW / 2, (SH + asc - desc) / 2);
+
+  const img = x.getImageData(0, 0, SW, SH).data;
+  const SN = SW * SH;
+  const inside = new Uint8Array(SN);
+  for (let i = 0; i < SN; i++) inside[i] = img[i * 4] > 127 ? 1 : 0;
+
+  // exact-ish two-pass euclidean distance transform
+  const edt = (target) => {
+    const dx = new Int16Array(SN), dy = new Int16Array(SN), d = new Float32Array(SN);
+    for (let i = 0; i < SN; i++) {
+      if (inside[i] === target) { dx[i] = 0; dy[i] = 0; d[i] = 0; }
+      else { d[i] = 1e9; }
+    }
+    const cmp = (i, ox, oy) => {
+      const k = i + oy * SW + ox;
+      const jx = dx[k] + ox, jy = dy[k] + oy;
+      const dd = jx * jx + jy * jy;
+      if (dd < d[i]) { d[i] = dd; dx[i] = jx; dy[i] = jy; }
+    };
+    for (let y = 0; y < SH; y++) {
+      for (let xx = 0; xx < SW; xx++) {
+        const i = y * SW + xx;
+        if (xx > 0) cmp(i, -1, 0);
+        if (y > 0) { cmp(i, 0, -1); if (xx > 0) cmp(i, -1, -1); if (xx < SW - 1) cmp(i, 1, -1); }
+      }
+    }
+    for (let y = SH - 1; y >= 0; y--) {
+      for (let xx = SW - 1; xx >= 0; xx--) {
+        const i = y * SW + xx;
+        if (xx < SW - 1) cmp(i, 1, 0);
+        if (y < SH - 1) { cmp(i, 0, 1); if (xx < SW - 1) cmp(i, 1, 1); if (xx > 0) cmp(i, -1, 1); }
+      }
+    }
+    return d;
+  };
+  const dIn = edt(1), dOut = edt(0);
+
+  // signed distance at supersampled resolution, then box-downsample: this is what
+  // removes the stair-stepping that made the old bevel look dented.
+  const sdHi = new Float32Array(SN);
+  for (let i = 0; i < SN; i++) {
+    sdHi[i] = inside[i] ? Math.sqrt(dOut[i]) : -Math.sqrt(dIn[i]);
+  }
+  const n = W * H;
+  let sd = new Float32Array(n);
+  for (let y = 0; y < H; y++) {
+    for (let xx = 0; xx < W; xx++) {
+      let a = 0;
+      for (let oy = 0; oy < SS; oy++) {
+        const row = (y * SS + oy) * SW + xx * SS;
+        for (let ox = 0; ox < SS; ox++) a += sdHi[row + ox];
+      }
+      sd[y * W + xx] = a / (SS * SS);
+    }
+  }
+  // one light 3x3 pass so the gradient is continuous everywhere
+  const sm = new Float32Array(n);
+  for (let y = 0; y < H; y++) {
+    for (let xx = 0; xx < W; xx++) {
+      let a = 0, k = 0;
+      for (let oy = -1; oy <= 1; oy++) {
+        const yy = y + oy; if (yy < 0 || yy >= H) continue;
+        for (let ox = -1; ox <= 1; ox++) {
+          const x2 = xx + ox; if (x2 < 0 || x2 >= W) continue;
+          a += sd[yy * W + x2]; k++;
+        }
+      }
+      sm[y * W + xx] = a / k;
+    }
+  }
+  sd = sm;
+
+  // --- flat extruded plate: front face + real side wall, baked in JS.
+  const EX = 13, EY = 17;             // extrusion vector, texture px (down-right)
+  const EL = Math.hypot(EX, EY);
+  const out = new Uint8Array(n * 4);
+  const ink = [15, 15, 17];
+  const sideC = [74, 74, 84];
+  const hiC = [255, 255, 255];
+  const clampW = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  for (let y = 0; y < H; y++) {
+    for (let xx = 0; xx < W; xx++) {
+      const i = y * W + xx, o4 = i * 4;
+      const faceA = clampW(sd[i] + 0.5, 0, 1);
+      // side wall = the silhouette shifted back along the extrusion
+      const sx = xx - EX, sy = y - EY;
+      const sideA = (sx < 0 || sy < 0) ? 0 : clampW(sd[sy * W + sx] + 0.5, 0, 1);
+      const a = Math.max(faceA, sideA);
+      if (a <= 0.002) { out[o4 + 3] = 0; continue; }
+      // outward edge normal from the distance field gradient
+      const gx = sd[y * W + Math.min(W - 1, xx + 1)] - sd[y * W + Math.max(0, xx - 1)];
+      const gy = sd[Math.min(H - 1, y + 1) * W + xx] - sd[Math.max(0, y - 1) * W + xx];
+      const gl2 = Math.hypot(gx, gy) || 1;
+      const nx = -gx / gl2, ny = -gy / gl2;          // points out of the letter
+      const lit = Math.max(0, -(nx * 0.62 + ny * 0.78));   // light from upper left
+      // face: ink, with a fine lit rim on the upper-left edge
+      const rim = faceA > 0 ? Math.min(1, Math.exp(-Math.max(0, sd[i]) / 2.0) * Math.pow(lit, 1.35) * 1.85) : 0;
+      let fr = ink[0] + (hiC[0] - ink[0]) * rim;
+      let fg = ink[1] + (hiC[1] - ink[1]) * rim;
+      let fb = ink[2] + (hiC[2] - ink[2]) * rim;
+      // side wall: lit where it leaves the face, falling into shadow as it recedes
+      let kd = 0;
+      if (sideA > 0.001 && faceA < 0.5) {
+        for (let t = 1; t <= EL; t++) {
+          const qx = Math.round(xx - EX / EL * t), qy = Math.round(y - EY / EL * t);
+          if (qx < 0 || qy < 0 || qx >= W || qy >= H) { kd = EL; break; }
+          if (sd[qy * W + qx] + 0.5 >= 0.5) { kd = t; break; }
+        }
+        if (!kd) kd = EL;
+      }
+      const wallF = 1.30 - 0.78 * (kd / EL);
+      const sr = sideC[0] * wallF;
+      const sg = sideC[1] * wallF;
+      const sb = sideC[2] * wallF;
+      const w = faceA / (faceA + sideA * (1 - faceA) || 1);
+      out[o4]     = Math.round(sr + (fr - sr) * w);
+      out[o4 + 1] = Math.round(sg + (fg - sg) * w);
+      out[o4 + 2] = Math.round(sb + (fb - sb) * w);
+      out[o4 + 3] = Math.round(a * 255);
+    }
   }
   const tc = mkCanvas(W, H);
   tc.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(out), W, H), 0, 0);
@@ -637,8 +938,67 @@ const cursorMesh = (() => {
   const nb = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, nb);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norms), gl.STATIC_DRAW);
-  return { vb, nb, count: verts.length / 3 };
+  return { vb, nb, count: verts.length / 3, verts: new Float32Array(verts), norms: new Float32Array(norms) };
 })();
+
+/* ---------- pointer canvas: our arrow draws above the page, not behind it ---------- */
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const CUR_SIZE = 300;
+const curCanvas = $('#cur');
+let cgl = null, CUR = null, curVB = null, curNB = null, curW = 0;
+if (FINE && curCanvas) {
+  try {
+    cgl = curCanvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: false, depth: true });
+    if (cgl) {
+      CUR = program(MAT_VS, MAT_FS, cgl);
+      curVB = cgl.createBuffer(); cgl.bindBuffer(cgl.ARRAY_BUFFER, curVB);
+      cgl.bufferData(cgl.ARRAY_BUFFER, cursorMesh.verts, cgl.STATIC_DRAW);
+      curNB = cgl.createBuffer(); cgl.bindBuffer(cgl.ARRAY_BUFFER, curNB);
+      cgl.bufferData(cgl.ARRAY_BUFFER, cursorMesh.norms, cgl.STATIC_DRAW);
+      curCanvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault(); cgl = null;
+        document.documentElement.classList.remove('cur');
+      }, false);
+    }
+  } catch (e) { cgl = null; }
+}
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  document.documentElement.classList.remove('cur');
+  document.documentElement.classList.add('no-gl');
+}, false);
+
+function drawCursor(dark) {
+  if (!cgl) return;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(CUR_SIZE * d);
+  if (curW !== w) {
+    curW = w;
+    curCanvas.width = w; curCanvas.height = w;
+    cgl.viewport(0, 0, w, w);
+  }
+  curCanvas.style.transform = 'translate3d(' + (px - CUR_SIZE / 2) + 'px,' + (py - CUR_SIZE / 2) + 'px,0)';
+  cgl.clearColor(0, 0, 0, 0);
+  cgl.clear(cgl.COLOR_BUFFER_BIT | cgl.DEPTH_BUFFER_BIT);
+  cgl.useProgram(CUR.p);
+  cgl.bindBuffer(cgl.ARRAY_BUFFER, curVB);
+  cgl.enableVertexAttribArray(CUR.a.a_p);
+  cgl.vertexAttribPointer(CUR.a.a_p, 3, cgl.FLOAT, false, 0, 0);
+  cgl.bindBuffer(cgl.ARRAY_BUFFER, curNB);
+  cgl.enableVertexAttribArray(CUR.a.a_n);
+  cgl.vertexAttribPointer(CUR.a.a_n, 3, cgl.FLOAT, false, 0, 0);
+  const h = CUR_SIZE / 2;
+  const vx = clamp((mx - px) * 0.02, -0.5, 0.5);
+  const model = mul(translate(28, -50, 0), mul(scaleM(112), mul(rotY(-0.30 - vx), rotX(0.34))));
+  cgl.uniformMatrix4fv(CUR.u.u_proj, false, ortho(-h, h, -h, h, -200, 200));
+  cgl.uniformMatrix4fv(CUR.u.u_view, false, new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]));
+  cgl.uniformMatrix4fv(CUR.u.u_model, false, model);
+  cgl.uniform1f(CUR.u.u_alpha, dark > 0.5 ? 0.97 : 0.95);
+  cgl.enable(cgl.BLEND);
+  cgl.blendFunc(cgl.SRC_ALPHA, cgl.ONE_MINUS_SRC_ALPHA);
+  cgl.drawArrays(cgl.TRIANGLES, 0, cursorMesh.count);
+  if (ptrMoved && !document.documentElement.classList.contains('cur')) document.documentElement.classList.add('cur');
+}
 
 /* =======================================================================
    Part 3: boot + loop
@@ -654,16 +1014,17 @@ function rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Arr
 let tiles = [];
 let chromeTex = null;
 let ascentTex = null;
-let portraitEl = null, portraitInit = false, hdrEl = null, barEl = null, lastY = 0, vh0 = innerHeight;
+let portraitEl = null, portraitInit = false, hdrEl = null, barEl = null, wmEl = null, lastY = 0, vh0 = innerHeight;
 let closingEl = null, heroEl = null;
 
 // one statement per beat: hold, then move to the next cloud state inside the beat
+let NST = 4;
 function cloudP(p) {
-  const b = clamp(p, 0, 1) * 4;
+  const b = clamp(p, 0, 1) * NST;
   const i = Math.floor(b), ph = b - i;
   const s = ph <= 0.15 ? 0 : ph >= 0.85 ? 1 : (ph - 0.15) / 0.7;
   const e = s * s * (3 - 2 * s);
-  return clamp(i - 1 + e, 0, 3);
+  return clamp(i - 1 + e, 0, NST - 1);
 }
 let darkness = 0;
 let ready = false;
@@ -686,6 +1047,8 @@ async function boot() {
   const setBar = v => { if (bar) bar.style.setProperty('transform', 'scaleX(' + v + ')'), bar.style.transform = 'scaleX(' + v + ')'; };
   setBar(0.15);
 
+  try { await document.fonts.load('400 560px Pacifico'); } catch (e) {}
+  try { await document.fonts.load('400 40px "Alex Brush"'); } catch (e) {}
   await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
   setBar(0.45);
 
@@ -701,24 +1064,39 @@ async function boot() {
 
   setBar(0.75);
 
-  chromeTex = chromeWordTexture('YASSIN');
+  chromeTex = glossScriptTexture('Yassin');
 
-  hdrEl = $('#hdr'); barEl = $('#bar'); vh0 = innerHeight;
+  hdrEl = $('#hdr'); barEl = $('#bar'); wmEl = document.querySelector('.wm'); vh0 = innerHeight;
+  const xhEl = document.querySelector('.xh');
+  if (xhEl && !xhEl.children.length) { for (let k = 0; k <= 12; k++) xhEl.appendChild(document.createElement('i')); }
+  layoutXH();
   closingEl = $('#closing');
   portraitEl = $('#portrait');
   heroEl = $('#top');
   resize();
   ready = true;
+  window.__pfReady = 1;
+  if (window.__pfOk) window.__pfOk();
   requestAnimationFrame(frame);
 
   setBar(1);
   setTimeout(() => { const l = $('#loader'); if (l) { l.classList.add('done'); setTimeout(() => l.remove(), 700); } }, 220);
 
-  if (matchMedia('(pointer:fine)').matches) document.body.classList.add('nocursor');
+}
+
+function layoutXH() {
+  const xhEl = document.querySelector('.xh');
+  if (!xhEl || !xhEl.children.length) return;
+  const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 56;
+  const col = (innerWidth - pad * 2) / 12;
+  for (let k = 0; k < xhEl.children.length; k++) {
+    xhEl.children[k].style.left = (pad + k * col).toFixed(1) + 'px';
+  }
 }
 
 function resize() {
   VW = innerWidth; VH = innerHeight;
+  layoutXH();
   DPR = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(VW * DPR);
   canvas.height = Math.round(VH * DPR);
@@ -739,11 +1117,7 @@ function frame(now) {
   stepScroll();
   tickChrome();
 
-  if (barEl) {
-    const docH = document.documentElement.scrollHeight;
-    const show = scrollY < vh0 * 0.85 || scrollY + vh0 > docH - vh0 * 0.85;
-    barEl.style.opacity = show ? '1' : '0';
-  }
+  if (barEl && barEl.style.opacity !== '1') barEl.style.opacity = '1';
   if (hdrEl) {
     const dir = scrollY > lastY ? 1 : -1;
     if (scrollY !== lastY) {
@@ -783,7 +1157,8 @@ function frame(now) {
     const exit = clamp((r.bottom - vh * 0.2) / (vh * 0.6), 0, 1);
     dark = Math.min(enter, exit);
     if (stEls.length === 0) stEls = $$('.st');
-    const idx = clamp(Math.floor(prog * 3.999), 0, 3);
+    NST = stEls.length || 1;
+    const idx = clamp(Math.floor(prog * NST), 0, NST - 1);
     if (idx !== stIdx) { stIdx = idx; stEls.forEach((e, i) => e.classList.toggle('on', i === idx)); }
   }
   darkness = dark;
@@ -798,6 +1173,25 @@ function frame(now) {
   gl.clearColor(bg[0], bg[1], bg[2], 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.disable(gl.DEPTH_TEST);
+
+  // --- hero field
+  if (heroEl) {
+    const hr = heroEl.getBoundingClientRect();
+    if (hr.bottom > 0 && hr.top < VH) {
+      gl.useProgram(BG.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(BG.a.a_p);
+      gl.vertexAttribPointer(BG.a.a_p, 2, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(BG.a.a_uv);
+      gl.vertexAttribPointer(BG.a.a_uv, 2, gl.FLOAT, false, 16, 8);
+      gl.uniform2f(BG.u.u_vp, VW, VH);
+      gl.uniform4f(BG.u.u_rect, hr.left, hr.top, hr.width, hr.height);
+      gl.uniform2f(BG.u.u_size, hr.width, hr.height);
+      gl.disable(gl.BLEND);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.BLEND);
+    }
+  }
 
   // --- tiles
   gl.useProgram(QUAD.p);
@@ -823,25 +1217,10 @@ function frame(now) {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  // --- chrome word in the hero
-  const chromeA = chromeTex ? 1 - clamp((scrollY - vh * 0.12) / (vh * 0.62), 0, 1) : 0;
-  if (chromeA > 0.01) {
-    const w = Math.min(VW * 0.86, 1180);
-    const h = w * (420 / 1400);
-    const cy = vh * 0.46 - h / 2 - scrollY * 0.22;
-    const rect = [VW / 2 - w / 2 + (px - VW / 2) * 0.02, cy, w, h];
-    gl.useProgram(CHROME.p);
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.enableVertexAttribArray(CHROME.a.a_p);
-    gl.vertexAttribPointer(CHROME.a.a_p, 2, gl.FLOAT, false, 16, 0);
-    gl.uniform2f(CHROME.u.u_vp, VW, VH);
-    gl.uniform4f(CHROME.u.u_rect, rect[0], rect[1], rect[2], rect[3]);
-    gl.uniform1i(CHROME.u.u_tex, 0);
-    gl.uniform2f(CHROME.u.u_shift, (px / VW - 0.5) * 0.012, (py / VH - 0.5) * 0.012);
-    gl.uniform1f(CHROME.u.u_alpha, chromeA);
-    gl.bindTexture(gl.TEXTURE_2D, chromeTex.t);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  // --- hero wordmark is a rendered still now, moved with the scroll
+  if (wmEl) {
+    wmEl.style.transform = 'translate(-50%,-50%) translateY(' + (-scrollY * 0.18).toFixed(2) + 'px) translateX(' + ((px - VW / 2) * 0.02).toFixed(2) + 'px)';
+    wmEl.style.opacity = String(1 - clamp((scrollY - vh * 0.12) / (vh * 0.62), 0, 1));
   }
 
   // --- point cloud
@@ -868,26 +1247,8 @@ function frame(now) {
     gl.disable(gl.DEPTH_TEST);
   }
 
-  // --- cursor arrow
-  if (document.body.classList.contains('nocursor')) {
-    gl.useProgram(MAT.p);
-    gl.bindBuffer(gl.ARRAY_BUFFER, cursorMesh.vb);
-    gl.enableVertexAttribArray(MAT.a.a_p);
-    gl.vertexAttribPointer(MAT.a.a_p, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, cursorMesh.nb);
-    gl.enableVertexAttribArray(MAT.a.a_n);
-    gl.vertexAttribPointer(MAT.a.a_n, 3, gl.FLOAT, false, 0, 0);
-    const proj = ortho(-VW / 2, VW / 2, -VH / 2, VH / 2, -200, 200);
-    const S2 = 30;
-    const vx = clamp((mx - px) * 0.02, -0.5, 0.5);
-    const model = mul(translate(px - VW / 2 + 10, -(py - VH / 2) + 14, 0), mul(scaleM(S2), mul(rotY(-0.30 - vx), rotX(0.34))));
-    gl.uniformMatrix4fv(MAT.u.u_proj, false, proj);
-    gl.uniformMatrix4fv(MAT.u.u_view, false, new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]));
-    gl.uniformMatrix4fv(MAT.u.u_model, false, model);
-    gl.uniform1f(MAT.u.u_alpha, dark > 0.5 ? 0.95 : 0.9);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.drawArrays(gl.TRIANGLES, 0, cursorMesh.count);
-  }
+  // --- cursor arrow (own canvas, above the page)
+  drawCursor(dark);
 
   requestAnimationFrame(frame);
 }

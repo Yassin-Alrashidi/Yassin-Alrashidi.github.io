@@ -3,22 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yassin Alrashidi — AI Engineer &amp; UI/UX Designer</title>
-<meta name="description" content="Yassin Alrashidi, 17, Giza. Head of AI at Shadows. AI tools, games and interfaces.">
+<title>Yassin Alrashidi — AI Engineering &amp; Interface Design</title>
+<meta name="description" content="Yassin Alrashidi. AI products built end to end: the model, the interface, and everything the demo leaves out.">
 <meta name="theme-color" content="#FBFAF4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var d = document.documentElement;
+  function drop(){ var l = document.getElementById('loader'); if (l && l.parentNode) l.parentNode.removeChild(l); }
+  window.__pfFail = function(){
+    d.classList.add('no-gl');
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drop); else drop();
+  };
+  window.__pfOk = function(){ window.__pfReady = 1; };
+  try { var c = document.createElement('canvas'); if (!c.getContext('webgl2')) window.__pfFail(); } catch (e) { window.__pfFail(); }
+  addEventListener('error', function(ev){ if (ev && ev.filename && String(ev.filename).indexOf('app.js') >= 0) window.__pfFail(); });
+  setTimeout(function(){ if (!window.__pfReady) window.__pfFail(); }, 9000);
+})();
+</script>
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 
 <div id="loader"><span class="lb"></span></div>
 
 <canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
 <div id="rules" aria-hidden="true"></div>
 
 <header id="hdr">
-  <a class="brand" href="#top">YASSIN<span>.</span>ALRASHIDI</a>
+  <a class="brand" href="#top">YASSIN ALRASHIDI</a>
   <nav>
     <a href="#work">WORK</a>
     <a href="#about">ABOUT</a>
@@ -32,160 +48,113 @@
 <main>
 
   <section id="top" class="hero">
+    <img class="wm" src="assets/wordmark.png" alt="" aria-hidden="true" width="2029" height="839">
+    <div class="xh" aria-hidden="true"></div>
     <div class="grid">
-      <div class="hero-a"><p class="role">AI Engineer<br>&amp; UI/UX Designer</p></div>
-      <div class="hero-b"><p class="mono dim">Performance on a low-end phone.<br>Arabic that reads like Arabic.<br>Nothing that needs explaining twice.</p></div>
-      <div class="hero-c"><p class="mono">I'm Yassin Alrashidi, 17, in Giza. Head of AI at Shadows, a creative marketing agency still being built. Everything I build, I learned by building it, with AI as the thing I argue with.</p></div>
-      <h1 class="headline">I build<br>AI, games<br>and interfaces</h1>
+      <div class="hero-a"><p class="role">AI Engineering<br>&amp; Interface Design</p></div>
+      <div class="hero-b"><p class="mono dim">I build the product<br>around the model.</p></div>
+      <div class="hero-c"><p class="mono">I build AI products end to end: the model, the interface, and everything the demo leaves out. Most of it runs every day, for people who never see how.</p></div>
+      <h1 class="headline">I build<br>AI products<br>end to end</h1>
     </div>
   </section>
 
   <section id="about" class="about">
     <div class="grid">
       <figure class="portrait" id="portrait">
+        <span class="sig" aria-hidden="true">Yassin</span>
         <div class="sq">
-          <div class="ph" aria-hidden="true"><span>PORTRAIT</span><span>1:1</span></div>
-          <img id="pf-img" src="assets/portrait.jpg" srcset="assets/portrait-700.jpg 700w, assets/portrait.jpg 1000w" sizes="(max-width:900px) 62vw, 34vw" alt="Yassin Alrashidi" width="1000" height="1000">
-          <div class="dots" aria-hidden="true"></div>
-          <svg class="sig" viewBox="0 0 400 400" aria-hidden="true">
-            <path class="s1" d="M52 176 C76 170 98 178 106 192 C114 208 96 220 88 236 C78 256 68 276 60 294 C56 303 63 305 70 294 C84 272 100 240 112 220 C120 206 132 200 140 208 C150 219 140 240 132 254 C126 264 130 268 138 260 C152 246 168 226 180 218 C190 212 196 220 190 232 C184 246 174 258 170 266 C167 272 172 274 178 266 C190 250 206 228 218 220 C228 214 234 222 228 234 C222 248 212 260 208 268 C205 274 210 276 216 268 C228 252 244 232 256 226 C266 221 271 229 265 241 C259 253 250 264 246 271"/>
-            <path class="s2" d="M124 302 C204 316 300 308 356 278 C366 274 372 268 368 262"/>
-          </svg>
+          <img id="pf-img" src="assets/portrait.jpg" srcset="assets/portrait-700.jpg 700w, assets/portrait.jpg 1000w" sizes="(max-width:900px) 62vw, 24vw" alt="Yassin Alrashidi" width="1000" height="1000">
         </div>
-        <figcaption class="cap"><span>YASSIN ALRASHIDI</span><span>GIZA, EGYPT &mdash; 17</span></figcaption>
       </figure>
       <div class="abouttext">
-        <p class="big">I'd rather understand what I build than only direct it.</p>
-        <p class="big dim">First year of Mass Communication at Suez University. Head of AI at Shadows. Everything here runs on a cheap laptop and a cheap phone, because that is what I have.</p>
-        <div class="facts">
-          <p class="lbl">HEAD OF AI<br>SHADOWS</p>
-          <p class="lbl">MASS COMM<br>SUEZ UNIV.</p>
-        </div>
+        <p class="big">I ship systems, not demos.</p>
+        <p class="big sm dim">Most AI work stops at the demo. Mine starts there: permissions, failure states, the second week of use.</p>
+        <p class="big sm dim">Right now: <a class="ul" href="#work">ULTRON</a>, a desktop assistant I use every day; the <a class="ul" href="#work">Shadows CRM</a>, running a team's daily work; and <a class="ul" href="#work">AYN</a>, an Arabic scene describer for blind users.</p>
       </div>
     </div>
   </section>
 
   <section id="work" class="work">
     <div class="grid">
-      <article class="tile" style="--s:1;--w:7;--r:1;--ratio:1.6">
-        <a class="link" href="https://yassin-alrashidi.github.io/ascent/" target="_blank" rel="noopener" aria-label="ASCENT, shipped v1.0">
-          <div class="frame shot"><img src="assets/w-ascent.webp" alt="ASCENT title screen" width="1100" height="688" loading="lazy" decoding="async"><span class="tag">GAME</span></div>
-          <div class="cap"><div class="row1"><span class="name">ASCENT</span><span class="status">SHIPPED V1.0</span></div><div class="row2">CANVAS · PWA · ANDROID APK</div></div>
-        </a>
-      </article>
-      <article class="tile" style="--s:8;--w:5;--r:1;--ratio:1.14">
-        <a class="link" href="https://yassin-alrashidi.github.io/shadows-crm/" target="_blank" rel="noopener" aria-label="Shadows CRM, in daily use">
-          <div class="frame shot"><img src="assets/w-crm.webp" alt="Shadows CRM dashboard" width="1100" height="965" loading="lazy" decoding="async"><span class="tag">CLIENT WORK</span></div>
-          <div class="cap"><div class="row1"><span class="name">SHADOWS CRM</span><span class="status">IN DAILY USE</span></div><div class="row2">SUPABASE · POSTGRES · PWA</div></div>
-        </a>
-      </article>
-      <article class="tile" style="--s:1;--w:5;--r:2;--ratio:1.6">
-        <div class="frame plate">
-          <span class="tag">GAME</span>
-          <h3 class="pn">ARCANUM</h3>
-          <p class="pd">A card game played with your hands. The Shibuya street, modelled and lit in Blender.</p>
-          <div class="pm"><span>THREE.JS · BLENDER · MEDIAPIPE</span><span>IN DEVELOPMENT</span></div>
-        </div>
-      </article>
-      <article class="tile" style="--s:7;--w:3;--r:2;--ratio:1">
-        <a class="link" href="https://github.com/Yassin-Alrashidi/shareh" target="_blank" rel="noopener" aria-label="SHAREH, working tool">
+      <article class="tile" style="--s:5;--w:8;--r:1;--ratio:1332/620">
+        <a class="wcard" href="https://yassin-alrashidi.github.io/ultron/" target="_blank" rel="noopener">
           <div class="frame plate">
-            <span class="tag">TOOL</span>
-            <h3 class="pn">SHAREH</h3>
-            <p class="pd">Explains an Arabic codebase, file by file, in one report.</p>
-            <div class="pm"><span>PYTHON</span><span>WORKING</span></div>
-          </div>
-        </a>
-      </article>
-      <article class="tile" style="--s:10;--w:3;--r:2;--ratio:1">
-        <a class="link" href="https://github.com/Yassin-Alrashidi/alrawi" target="_blank" rel="noopener" aria-label="AL-RAWI, prototype">
-          <div class="frame plate">
-            <span class="tag">TOOL</span>
-            <h3 class="pn">AL-RAWI</h3>
-            <p class="pd">Asks one question at a time until the story is yours.</p>
-            <div class="pm"><span>PYTHON · LOCAL LLM</span><span>PROTOTYPE</span></div>
-          </div>
-        </a>
-      </article>
-      <article class="tile" style="--s:1;--w:3;--r:3;--ratio:1">
-        <a class="link" href="https://yassin-alrashidi.github.io/office3d/" target="_blank" rel="noopener" aria-label="Office Brain, prototype">
-          <div class="frame plate">
-            <span class="tag">TOOL</span>
-            <h3 class="pn">OFFICE<br>BRAIN</h3>
-            <p class="pd">A company of AI employees on your own machine.</p>
-            <div class="pm"><span>PYTHON · SQLITE</span><span>PROTOTYPE</span></div>
-          </div>
-        </a>
-      </article>
-      <article class="tile" style="--s:5;--w:4;--r:3;--ratio:1.35">
-        <a class="link" href="https://yassin-alrashidi.github.io/ultron/" target="_blank" rel="noopener" aria-label="ULTRON, phase one">
-          <div class="frame plate">
-            <span class="tag">SYSTEM</span>
+            <span class="chip">DESKTOP ASSISTANT</span>
             <h3 class="pn">ULTRON</h3>
-            <p class="pd">An assistant on your laptop, with a face and a voice.</p>
-            <div class="pm"><span>ELECTRON · PYTHON · VOICE</span><span>PHASE ONE</span></div>
+            <p class="pd">Wake word, voice, and 25 commands that run without a model.</p>
           </div>
+          <div class="wcap"><span>ELECTRON · PYTHON · VOICE</span><span class="wy">2026</span></div>
         </a>
       </article>
-      <article class="tile" style="--s:9;--w:4;--r:3;--ratio:1.35">
-        <a class="link" href="https://github.com/Yassin-Alrashidi/hologram-lab" target="_blank" rel="noopener" aria-label="Hologram Lab, working">
+      <article class="tile" style="--s:5;--w:8;--r:2;--ratio:1332/620">
+        <a class="wcard" href="https://yassin-alrashidi.github.io/shadows-crm/" target="_blank" rel="noopener">
           <div class="frame plate">
-            <span class="tag">SYSTEM</span>
-            <h3 class="pn">HOLOGRAM<br>LAB</h3>
-            <p class="pd">A webcam becomes a real-time 3D scan.</p>
-            <div class="pm"><span>PYTHON · MEDIAPIPE · 3D</span><span>WORKING</span></div>
+            <span class="chip">TEAM SYSTEM</span>
+            <h3 class="pn">SHADOWS CRM</h3>
+            <p class="pd">A team's tasks, money, attendance and clients in one app.</p>
           </div>
+          <div class="wcap"><span>SUPABASE · POSTGRES · PWA</span><span class="wy">2026</span></div>
         </a>
       </article>
-      <article class="tile" style="--s:1;--w:4;--r:4;--ratio:1.35">
-        <div class="frame plate">
-          <span class="tag">GAME</span>
-          <h3 class="pn">JJK</h3>
-          <p class="pd">Cursed techniques cast with your hands and your voice.</p>
-          <div class="pm"><span>GODOT · BLENDER</span><span>IN DEVELOPMENT</span></div>
+      <article class="tile" style="--s:5;--w:8;--r:3;--ratio:1332/620">
+        <a class="wcard" href="https://github.com/Yassin-Alrashidi/hologram-lab" target="_blank" rel="noopener">
+          <div class="frame plate">
+            <span class="chip">VISION</span>
+            <h3 class="pn">HOLOGRAM LAB</h3>
+            <p class="pd">A webcam turned into a live 3D scan.</p>
+          </div>
+          <div class="wcap"><span>PYTHON · MEDIAPIPE</span><span class="wy">2026</span></div>
+        </a>
+      </article>
+      <article class="tile" style="--s:5;--w:8;--r:4;--ratio:1332/620">
+        <div class="wcard">
+          <div class="frame plate">
+            <span class="chip">GAME</span>
+            <h3 class="pn">ARCANUM</h3>
+            <p class="pd">Cursed techniques cast with your hands.</p>
+          </div>
+          <div class="wcap"><span>GODOT · BLENDER · MEDIAPIPE</span><span class="wy">2026</span></div>
         </div>
       </article>
-      <article class="tile" style="--s:5;--w:3;--r:4;--ratio:1">
-        <div class="frame plate">
-          <span class="tag">CLIENT WORK</span>
-          <h3 class="pn acc">NAMASTÉ</h3>
-          <p class="pd">Carousel and ad set for a yoga studio.</p>
-          <div class="pm"><span>CAROUSEL · AD</span><span>DELIVERED</span></div>
+      <article class="tile" style="--s:5;--w:8;--r:5;--ratio:1332/620">
+        <a class="wcard" href="https://yassin-alrashidi.github.io/ascent/" target="_blank" rel="noopener">
+          <div class="frame plate">
+            <span class="chip">GAME</span>
+            <h3 class="pn">ASCENT</h3>
+            <p class="pd">Five stages, one file, sixty frames.</p>
+          </div>
+          <div class="wcap"><span>CANVAS · PWA · ANDROID APK</span><span class="wy">2026</span></div>
+        </a>
+      </article>
+      <article class="tile" style="--s:5;--w:8;--r:6;--ratio:1332/620">
+        <div class="wcard">
+          <div class="frame plate">
+            <span class="chip">ACCESS</span>
+            <h3 class="pn">AYN</h3>
+            <p class="pd">Describes a scene in Arabic for a blind user.</p>
+          </div>
+          <div class="wcap"><span>VISION · ARABIC TTS</span><span class="wy">2026</span></div>
         </div>
       </article>
-      <article class="tile" style="--s:9;--w:3;--r:4;--ratio:1">
-        <a class="link" href="https://yassin-alrashidi.github.io/prism/" target="_blank" rel="noopener" aria-label="PRISM, prototype">
+      <article class="tile" style="--s:5;--w:8;--r:7;--ratio:1332/620">
+        <a class="wcard" href="https://yassin-alrashidi.github.io/office3d/" target="_blank" rel="noopener">
           <div class="frame plate">
-            <span class="tag">TOOL</span>
-            <h3 class="pn">PRISM</h3>
-            <p class="pd">Your phone is the controller. The laptop runs the game.</p>
-            <div class="pm"><span>LOCAL NETWORK</span><span>PROTOTYPE</span></div>
+            <span class="chip">AGENTS</span>
+            <h3 class="pn">OFFICE BRAIN</h3>
+            <p class="pd">Five agents, one task, output on disk.</p>
           </div>
+          <div class="wcap"><span>PYTHON · LOCAL LLM</span><span class="wy">2026</span></div>
         </a>
       </article>
-      <article class="tile" style="--s:1;--w:5;--r:5;--ratio:1.6">
-        <div class="frame plate">
-          <span class="tag">CLIENT WORK</span>
-          <h3 class="pn">PLEDGE</h3>
-          <p class="pd">Store redesign, presented and not approved.</p>
-          <div class="pm"><span>REDESIGN</span><span>PREVIEW</span></div>
+      <article class="tile" style="--s:5;--w:8;--r:8;--ratio:1332/620">
+        <div class="wcard">
+          <div class="frame plate">
+            <span class="chip">BRAND SYSTEM</span>
+            <h3 class="pn acc">NAMASTÉ</h3>
+            <p class="pd">A carousel and two ads for a jewellery label.</p>
+          </div>
+          <div class="wcap"><span>CAROUSEL · FILM</span><span class="wy">2026</span></div>
         </div>
-      </article>
-      <article class="tile" style="--s:6;--w:3;--r:5;--ratio:1">
-        <a class="link" href="https://yassin-alrashidi.github.io/shadows-website/" target="_blank" rel="noopener" aria-label="Shadows agency site">
-          <div class="frame shot"><img src="assets/w-shadows.webp" alt="Shadows agency site" width="1100" height="1100" loading="lazy" decoding="async"><span class="tag">CLIENT WORK</span></div>
-          <div class="cap"><div class="row1"><span class="name">SHADOWS</span><span class="status">IN DEVELOPMENT</span></div><div class="row2">ARABIC AND ENGLISH</div></div>
-        </a>
-      </article>
-      <article class="tile" style="--s:10;--w:3;--r:5;--ratio:1">
-        <a class="link" href="https://yassin-alrashidi.github.io/all/" target="_blank" rel="noopener" aria-label="Projects index">
-          <div class="frame plate">
-            <span class="tag">HUB</span>
-            <h3 class="pn">INDEX</h3>
-            <p class="pd">Every project, on one page.</p>
-            <div class="pm"><span>STATIC</span><span>LIVE</span></div>
-          </div>
-        </a>
       </article>
     </div>
   </section>
@@ -193,24 +162,22 @@
   <section id="closing" class="closing">
     <div class="pin">
       <div class="statements">
-        <p class="st" data-i="0">No one taught me this.<br>I built it.</p>
-        <p class="st" data-i="1">I don't stop<br>at good enough.</p>
-        <p class="st" data-i="2">I see the flaw<br>before the finish.</p>
-        <p class="st" data-i="3">Nothing ships<br>until it's right.</p>
+        <p class="st" data-i="0">The model is the easy part.<br>The product is the work.</p>
+        <p class="st" data-i="1">A demo proves it runs.<br>A product proves it should.</p>
+        <p class="st" data-i="2">Next: systems that<br>keep working when<br>I'm not in the room.</p>
       </div>
     </div>
   </section>
 
   <footer id="contact">
     <div class="grid">
-      <h2 class="foot-head">Let's build<br>something</h2>
-      <p class="mono foot-note">Email is the fastest way to reach me.<br>Tell me what you're building and I'll write back.</p>
+      <h2 class="foot-head">Let's build<br>something<br>that runs.</h2>
       <a class="mail" href="mailto:yassin.alrashidi.112@gmail.com">yassin.alrashidi.112@gmail.com</a>
       <div class="foot-links">
         <a href="https://github.com/Yassin-Alrashidi" target="_blank" rel="noopener">GITHUB — @YASSIN-ALRASHIDI</a>
-        <a href="https://yassin-alrashidi.github.io/all/" target="_blank" rel="noopener">INDEX — EVERY PROJECT ↗</a>
+        <a href="#work">WORK</a>
       </div>
-      <p class="foot-fine mono">TYPE: TIKTOK SANS, GEIST MONO. FOUR IMAGES, ONE CANVAS. IT LOADS ON ANYTHING.<br>© 2026 YASSIN ALRASHIDI</p>
+      <p class="foot-fine mono">TYPE: TIKTOK SANS, GEIST MONO. ONE CANVAS, NO IMAGES OF THE WORK.<br>© 2026 YASSIN ALRASHIDI</p>
     </div>
   </footer>
 
@@ -219,7 +186,7 @@
 <div id="bar" aria-hidden="true">
   <span id="clock">GIZA, EGYPT · GMT+2</span>
   <span id="coords">0000 X 0000 Y</span>
-  <span id="pct">00</span>
+  <span id="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.9 12h18.2M4.3 7.2h15.4M4.3 16.8h15.4"/></svg></span>
 </div>
 
 <script src="app.js"></script>
